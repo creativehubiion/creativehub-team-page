@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Hub - iion</title>
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: #f7f6f3;
+            padding: 0;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #2d1b4e 0%, #1a1145 50%, #2d1b4e 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23f0f;stop-opacity:0.1" /><stop offset="100%" style="stop-color:%230ff;stop-opacity:0.1" /></linearGradient></defs><rect width="1200" height="300" fill="url(%23grad1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-banner-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .hero-banner h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #fff 30%, #f0f 50%, #fff 70%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-banner .tagline {
+            font-size: 20px;
+            color: #f0f;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding-bottom: 50px;
+            border-bottom: 1px solid #e9e9e7;
+            margin-bottom: 50px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #37352f;
+            margin-bottom: 12px;
+        }
+
+        .hero .subtitle {
+            font-size: 18px;
+            color: #787774;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Two Column Layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .section {
+            background: #f7f6f3;
+            padding: 30px;
+            border-radius: 6px;
+            border: 1px solid #e9e9e7;
+            position: relative;
+        }
+
+        .section.gaming-bg {
+            background: linear-gradient(135deg, rgba(45, 27, 78, 0.95) 0%, rgba(26, 17, 69, 0.95) 100%);
+            border: 2px solid #f0f;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.2);
+        }
+
+        .section.gaming-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 0, 255, 0.03) 10px,
+                rgba(255, 0, 255, 0.03) 20px
+            );
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
+        .section.gaming-bg h2 {
+            color: #f0f;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        .section.gaming-bg .value-prop {
+            background: rgba(255, 255, 255, 0.95);
+            border-left-color: #f0f;
+            box-shadow: 0 2px 8px rgba(255, 0, 255, 0.2);
+        }
+
+        .section.gaming-bg .value-prop:hover {
+            background: white;
+            box-shadow: 0 4px 16px rgba(255, 0, 255, 0.3);
+            transform: translateX(4px);
+        }
+
+        .section h2 {
+            font-size: 24px;
+            color: #37352f;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2 .emoji {
+            font-size: 28px;
+        }
+
+        /* Team Grid */
+        .team-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .team-member {
+            background: white;
+            padding: 16px;
+            border-radius: 4px;
+            border: 1px solid #e9e9e7;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .team-member:hover {
+            background: #fafaf9;
+            border-color: #d1d0ce;
+            transform: translateX(2px);
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .team-member .info {
+            flex: 1;
+        }
+
+        .team-member .name {
+            font-weight: 600;
+            color: #37352f;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .team-member .flag {
+            font-size: 16px;
+            min-width: auto !important;
+        }
+
+        .team-member .role {
+            font-size: 13px;
+            color: #787774;
+        }
+
+        /* What We Do */
+        .value-prop {
+            background: white;
+            padding: 18px 20px;
+            border-radius: 4px;
+            border-left: 3px solid #9B59B6;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+
+        .value-prop:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transform: translateX(2px);
+        }
+
+        .value-prop h3 {
+            font-size: 16px;
+            color: #37352f;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .value-prop p {
+            font-size: 14px;
+            color: #787774;
+            line-height: 1.5;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 50px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #2d1b4e 0%, #1a1145 50%, #2d1b4e 100%);
+            border-radius: 8px;
+            border: 2px solid #f0f;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .stat {
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #f0f;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        /* Mocks & Decks Table */
+        .mocks-decks-section {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid #e9e9e7;
+        }
+
+        .mocks-decks-section h2 {
+            font-size: 28px;
+            color: #37352f;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .mocks-decks-toolbar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            align-items: stretch;
+        }
+
+        .mocks-decks-search-wrap {
+            position: relative;
+            flex: 1;
+        }
+
+        .mocks-decks-search-wrap .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: #787774;
+            pointer-events: none;
+        }
+
+        .mocks-decks-search {
+            width: 100%;
+            padding: 14px 16px 14px 44px;
+            border: 2px solid #e9e9e7;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            background: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        .mocks-decks-search:focus {
+            border-color: #9B59B6;
+            box-shadow: 0 0 0 3px rgba(155, 89, 182, 0.15);
+        }
+
+        .mocks-industry-filter {
+            position: relative;
+        }
+
+        .mocks-industry-filter select {
+            appearance: none;
+            -webkit-appearance: none;
+            padding: 14px 40px 14px 16px;
+            border: 2px solid #e9e9e7;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            font-weight: 500;
+            color: #37352f;
+            background: white;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            height: 100%;
+            white-space: nowrap;
+        }
+
+        .mocks-industry-filter select:focus {
+            border-color: #9B59B6;
+            box-shadow: 0 0 0 3px rgba(155, 89, 182, 0.15);
+        }
+
+        .mocks-industry-filter::after {
+            content: '▾';
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            color: #787774;
+            pointer-events: none;
+        }
+
+        .mocks-industry-filter select.active-filter {
+            border-color: #9B59B6;
+            background: #faf5ff;
+            color: #7c3aed;
+        }
+
+        .mocks-decks-table-wrap {
+            border: 1px solid #e9e9e7;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .mocks-decks-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .mocks-decks-table thead th {
+            background: #f7f6f3;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            color: #787774;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e9e9e7;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .mocks-decks-table tbody {
+            max-height: 480px;
+            overflow-y: auto;
+        }
+
+        .mocks-decks-table-scroll {
+            height: 480px;
+            overflow-y: auto;
+        }
+
+        .mocks-decks-table-scroll table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .mocks-decks-table-scroll tr {
+            transition: background 0.15s;
+            cursor: pointer;
+        }
+
+        .mocks-decks-table-scroll tr:hover {
+            background: #faf8ff;
+        }
+
+        .mocks-decks-table-scroll td {
+            padding: 14px 16px;
+            font-size: 14px;
+            color: #37352f;
+            border-bottom: 1px solid #f0f0ef;
+            vertical-align: middle;
+        }
+
+        .mocks-decks-table-scroll tr:last-child td {
+            border-bottom: none;
+        }
+
+        .mock-name-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mock-name-cell .mock-icon {
+            font-size: 20px;
+            width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .mock-name-cell .mock-title {
+            font-weight: 500;
+        }
+
+
+        .mock-name-cell a {
+            color: #37352f;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s;
+        }
+
+        .mock-name-cell a:hover {
+            color: #9B59B6;
+        }
+
+        .mock-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .mock-tag.tag-mock { background: #f3e8ff; color: #7c3aed; }
+        .mock-tag.tag-deck { background: #e0f2fe; color: #0369a1; }
+        .mock-tag.tag-template { background: #ecfdf5; color: #047857; }
+        .mock-tag.tag-spec { background: #fff7ed; color: #c2410c; }
+        .mock-tag.tag-asset { background: #fef2f2; color: #b91c1c; }
+        .mock-tag.tag-guide { background: #fefce8; color: #a16207; }
+
+        .mock-industry-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .mock-date {
+            color: #787774;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .mock-actions {
+            display: flex;
+            gap: 6px;
+            opacity: 0;
+            transition: opacity 0.15s;
+        }
+
+        .mocks-decks-table-scroll tr:hover .mock-actions {
+            opacity: 1;
+        }
+
+        .edit-mode .mock-actions {
+            opacity: 1;
+        }
+
+        .mock-action-btn {
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s;
+        }
+
+        .mock-action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .mock-action-btn.btn-link { background: #9B59B6; }
+        .mock-action-btn.btn-delete { background: #E74C3C; }
+        .mock-action-btn.btn-emoji { background: #787774; }
+
+        .mocks-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: #787774;
+            font-size: 15px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mocks-add-btn {
+            display: none;
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            background: transparent;
+            border: 2px dashed #d1d0ce;
+            border-radius: 10px;
+            color: #787774;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mocks-add-btn:hover {
+            border-color: #9B59B6;
+            color: #9B59B6;
+            background: rgba(155, 89, 182, 0.05);
+        }
+
+        .edit-mode .mocks-add-btn {
+            display: block;
+        }
+
+        .mocks-count {
+            text-align: right;
+            font-size: 12px;
+            color: #787774;
+            margin-top: 8px;
+        }
+
+        .link-icon {
+            font-size: 12px;
+            color: #787774;
+        }
+
+        /* Resource Cards Grid */
+        .resource-cards-section {
+            margin-top: 50px;
+        }
+
+        .resource-cards-section > h2 {
+            font-size: 28px;
+            color: #37352f;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .link-category {
+            background: white;
+            border: 1px solid #e9e9e7;
+            border-radius: 6px;
+            padding: 24px;
+            transition: all 0.2s;
+        }
+
+        .link-category:hover {
+            border-color: #9B59B6;
+            box-shadow: 0 4px 12px rgba(155, 89, 182, 0.1);
+        }
+
+        .link-category h3 {
+            font-size: 18px;
+            color: #37352f;
+            margin-bottom: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .link-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0ef;
+            transition: all 0.15s;
+        }
+
+        .link-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .link-item:hover {
+            padding-left: 8px;
+        }
+
+        .link-item a {
+            color: #37352f;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .link-item a:hover {
+            color: #9B59B6;
+        }
+
+        /* Callout */
+        .callout {
+            background: #f3e8ff;
+            border: 1px solid #d8b4fe;
+            border-radius: 6px;
+            padding: 20px 24px;
+            margin-top: 40px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .callout-icon {
+            font-size: 24px;
+        }
+
+        .callout-content h3 {
+            font-size: 16px;
+            color: #7c3aed;
+            margin-bottom: 6px;
+        }
+
+        .callout-content p {
+            font-size: 14px;
+            color: #37352f;
+        }
+
+        /* Editable content styling */
+        [contenteditable="true"] {
+            border: 2px dashed #9B59B6;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: all 0.2s;
+            background: rgba(155, 89, 182, 0.05);
+            display: inline-block;
+            min-width: 30px;
+        }
+
+        [contenteditable="true"]:hover {
+            background: rgba(155, 89, 182, 0.1);
+            border-color: #8E44AD;
+        }
+
+        [contenteditable="true"]:focus {
+            outline: none;
+            background: white;
+            border-color: #9B59B6;
+            border-style: solid;
+            box-shadow: 0 0 0 3px rgba(155, 89, 182, 0.2);
+        }
+
+        /* All spans inside .name should have consistent styling */
+        .team-member .name span {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif !important;
+            font-size: 15px !important;
+            font-weight: 600 !important;
+            color: #37352f !important;
+        }
+
+        /* Flag field styling */
+        .team-member .flag {
+            margin-left: 4px;
+            cursor: pointer;
+        }
+
+        /* Country Flag Picker */
+        .flag-picker {
+            display: none;
+            position: absolute;
+            background: white;
+            border: 1px solid #e9e9e7;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            z-index: 1000;
+            width: 280px;
+            max-height: 350px;
+            overflow: hidden;
+        }
+
+        .flag-picker.active {
+            display: block;
+        }
+
+        .flag-picker-search {
+            padding: 12px;
+            border-bottom: 1px solid #e9e9e7;
+        }
+
+        .flag-picker-search input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #e9e9e7;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .flag-picker-search input:focus {
+            border-color: #9B59B6;
+            box-shadow: 0 0 0 2px rgba(155, 89, 182, 0.2);
+        }
+
+        .flag-picker-list {
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .flag-picker-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .flag-picker-item:hover {
+            background: #f7f6f3;
+        }
+
+        .flag-picker-item .flag-emoji {
+            font-size: 20px;
+            width: 28px;
+            text-align: center;
+        }
+
+        .flag-picker-item .flag-name {
+            font-size: 14px;
+            color: #37352f;
+        }
+
+        .flag-picker-item .flag-code {
+            font-size: 12px;
+            color: #787774;
+            margin-left: auto;
+        }
+
+        /* Emoji Picker */
+        .emoji-picker {
+            display: none;
+            position: absolute;
+            background: white;
+            border: 1px solid #e9e9e7;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+            z-index: 1000;
+            width: 320px;
+            max-height: 400px;
+            overflow: hidden;
+        }
+
+        .emoji-picker.active {
+            display: block;
+        }
+
+        .emoji-picker-search {
+            padding: 12px;
+            border-bottom: 1px solid #e9e9e7;
+        }
+
+        .emoji-picker-search input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #e9e9e7;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .emoji-picker-search input:focus {
+            border-color: #9B59B6;
+            box-shadow: 0 0 0 2px rgba(155, 89, 182, 0.2);
+        }
+
+        .emoji-paste-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .emoji-paste-row input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px dashed #d1d0ce;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            text-align: center;
+        }
+
+        .emoji-paste-row input:focus {
+            border-color: #9B59B6;
+            border-style: solid;
+        }
+
+        .emoji-paste-row button {
+            padding: 8px 14px;
+            background: #9B59B6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .emoji-paste-row button:hover {
+            background: #8E44AD;
+        }
+
+        .emoji-picker-categories {
+            display: flex;
+            padding: 8px 12px;
+            gap: 4px;
+            border-bottom: 1px solid #e9e9e7;
+            overflow-x: auto;
+        }
+
+        .emoji-category-btn {
+            padding: 6px 10px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background 0.15s;
+        }
+
+        .emoji-category-btn:hover,
+        .emoji-category-btn.active {
+            background: #f0f0ef;
+        }
+
+        .emoji-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 2px;
+            padding: 12px;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .emoji-item {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+        }
+
+        .emoji-item:hover {
+            background: #f0f0ef;
+            transform: scale(1.15);
+        }
+
+        /* Make link icons clickable in edit mode */
+        .edit-mode .link-icon {
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .edit-mode .link-icon:hover {
+            transform: scale(1.2);
+        }
+
+        /* Control buttons */
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .btn {
+            background: #9B59B6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(155, 89, 182, 0.3);
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #8E44AD;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(155, 89, 182, 0.4);
+        }
+
+        .btn.edit-mode-active {
+            background: #27AE60;
+        }
+
+        .btn.edit-mode-active:hover {
+            background: #229954;
+        }
+
+
+        /* Add Row Button */
+        .add-row-btn {
+            display: none;
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            background: transparent;
+            border: 2px dashed #d1d0ce;
+            border-radius: 6px;
+            color: #787774;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .add-row-btn:hover {
+            border-color: #9B59B6;
+            color: #9B59B6;
+            background: rgba(155, 89, 182, 0.05);
+        }
+
+        .edit-mode .add-row-btn {
+            display: flex;
+        }
+
+        .section.gaming-bg .add-row-btn {
+            border-color: rgba(255, 0, 255, 0.3);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .section.gaming-bg .add-row-btn:hover {
+            border-color: #f0f;
+            color: #f0f;
+            background: rgba(255, 0, 255, 0.1);
+        }
+
+        /* Edit Action Buttons */
+        .delete-btn,
+        .link-btn {
+            display: none;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            z-index: 10;
+        }
+
+        .delete-btn {
+            right: 8px;
+            background: #E74C3C;
+        }
+
+        .link-btn {
+            right: 42px;
+            background: #9B59B6;
+        }
+
+        .delete-btn:hover {
+            background: #C0392B;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .link-btn:hover {
+            background: #8E44AD;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .edit-mode .team-member,
+        .edit-mode .value-prop {
+            position: relative;
+        }
+
+        .edit-mode .team-member:hover .delete-btn,
+        .edit-mode .team-member:hover .link-btn,
+        .edit-mode .value-prop:hover .delete-btn,
+        .edit-mode .link-item:hover .delete-btn,
+        .edit-mode .link-item:hover .link-btn {
+            display: flex;
+        }
+
+        .edit-mode .link-item {
+            position: relative;
+        }
+
+        .card-delete-btn {
+            position: absolute !important;
+            top: 8px !important;
+            right: 8px !important;
+            transform: none !important;
+        }
+
+        .card-delete-btn:hover {
+            transform: scale(1.1) !important;
+        }
+
+        .edit-mode .link-category {
+            position: relative;
+        }
+
+        .edit-mode .link-category:hover > .card-delete-btn {
+            display: flex;
+        }
+
+        /* Instructions banner */
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .instructions.active {
+            display: block;
+        }
+
+        .instructions h4 {
+            color: #856404;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            color: #856404;
+            font-size: 13px;
+        }
+
+        /* Hidden file input */
+        #fileInput {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .hero-banner {
+                height: 200px;
+            }
+
+            .hero-banner h1 {
+                font-size: 28px;
+            }
+
+            .hero-banner .tagline {
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .two-col, .stats-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                top: 10px;
+                right: 10px;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .btn {
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button class="btn" id="editToggle" onclick="toggleEditMode()">🔒 Edit Mode OFF</button>
+        <button class="btn" id="saveBtn" style="display:none; background:#27AE60;" onclick="manualSave()">💾 Save</button>
+        <span id="saveStatus" style="color:white; font-size:12px; padding:8px;"></span>
+    </div>
+
+
+    <div class="container">
+        <div class="instructions" id="instructions">
+            <h4>📝 Edit Mode Instructions:</h4>
+            <ul>
+                <li>Click on any text to edit it directly</li>
+                <li>Hover and click 🔗 to edit URLs</li>
+                <li>Click + to add new rows</li>
+                <li>Click × to delete items</li>
+                <li>Changes are saved automatically</li>
+            </ul>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1><span contenteditable="false" data-key="hero-title">🎨 Creative Hub</span></h1>
+            <p class="subtitle" contenteditable="false" data-key="hero-subtitle">Your central hub for playable ads, mini games, creative mocks, and ad product resources built by the iion creative team</p>
+        </div>
+
+        <!-- Two Column: Team + What We Do -->
+        <div class="two-col">
+            <!-- About the Team -->
+            <div class="section">
+                <h2><span class="emoji">👥</span><span contenteditable="false" data-key="team-heading">Meet the Creative Team</span></h2>
+                <div class="team-grid">
+                    <a href="#" target="_blank" class="team-member" data-link="team-member-1">
+                        <div class="avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">TM</div>
+                        <div class="info">
+                            <div class="name">
+                                <span contenteditable="false" data-key="member1-name">Team Member</span>
+                                <span class="flag" contenteditable="false" data-key="member1-flag">🌍</span>
+                            </div>
+                            <div class="role" contenteditable="false" data-key="member1-role">Creative Lead</div>
+                        </div>
+                        <button class="link-btn" onclick="editLink(event, this)">🔗</button>
+                        <button class="delete-btn" onclick="deleteItem(event, this)">×</button>
+                    </a>
+                    <a href="#" target="_blank" class="team-member" data-link="team-member-2">
+                        <div class="avatar" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">TM</div>
+                        <div class="info">
+                            <div class="name">
+                                <span contenteditable="false" data-key="member2-name">Team Member</span>
+                                <span class="flag" contenteditable="false" data-key="member2-flag">🌍</span>
+                            </div>
+                            <div class="role" contenteditable="false" data-key="member2-role">Playable Ads Developer</div>
+                        </div>
+                        <button class="link-btn" onclick="editLink(event, this)">🔗</button>
+                        <button class="delete-btn" onclick="deleteItem(event, this)">×</button>
+                    </a>
+                    <a href="#" target="_blank" class="team-member" data-link="team-member-3">
+                        <div class="avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">TM</div>
+                        <div class="info">
+                            <div class="name">
+                                <span contenteditable="false" data-key="member3-name">Team Member</span>
+                                <span class="flag" contenteditable="false" data-key="member3-flag">🌍</span>
+                            </div>
+                            <div class="role" contenteditable="false" data-key="member3-role">Game Designer</div>
+                        </div>
+                        <button class="link-btn" onclick="editLink(event, this)">🔗</button>
+                        <button class="delete-btn" onclick="deleteItem(event, this)">×</button>
+                    </a>
+                    <button class="add-row-btn" onclick="addTeamMember(this)">+</button>
+                </div>
+            </div>
+
+            <!-- What We Do -->
+            <div class="section gaming-bg">
+                <h2><span class="emoji">🚀</span><span contenteditable="false" data-key="whatwedo-heading">What We Do</span></h2>
+                <div class="value-prop">
+                    <h3 contenteditable="false" data-key="prop1-title">Playable Ads</h3>
+                    <p contenteditable="false" data-key="prop1-desc">Building interactive playable ad experiences that let users engage with brands through gameplay before install</p>
+                    <button class="delete-btn" onclick="deleteItem(event, this)">×</button>
+                </div>
+                <div class="value-prop" style="border-left-color: #E67E22;">
+                    <h3 contenteditable="false" data-key="prop2-title">Mini Games</h3>
+                    <p contenteditable="false" data-key="prop2-desc">Designing and developing branded mini games for in-game advertising across Roblox, Fortnite, and custom environments</p>
+                    <button class="delete-btn" onclick="deleteItem(event, this)">×</button>
+                </div>
+                <div class="value-prop" style="border-left-color: #3498DB;">
+                    <h3 contenteditable="false" data-key="prop3-title">Creative Mocks & Decks</h3>
+                    <p contenteditable="false" data-key="prop3-desc">Producing high-fidelity mockups and pitch decks that showcase ad placements and creative concepts for clients</p>
+                    <button class="delete-btn" onclick="deleteItem(event, this)">×</button>
+                </div>
+                <div class="value-prop" style="border-left-color: #27AE60;">
+                    <h3 contenteditable="false" data-key="prop4-title">Ad Products</h3>
+                    <p contenteditable="false" data-key="prop4-desc">Creating new ad product formats and interactive experiences that push the boundaries of in-game advertising</p>
+                    <button class="delete-btn" onclick="deleteItem(event, this)">×</button>
+                </div>
+                <button class="add-row-btn" onclick="addValueProp(this)">+</button>
+            </div>
+        </div>
+
+        <!-- Mocks & Decks -->
+        <div class="mocks-decks-section">
+            <h2><span contenteditable="false" data-key="mocks-heading">📋 Mocks & Decks</span></h2>
+            <div class="mocks-decks-toolbar">
+                <div class="mocks-decks-search-wrap">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="mocks-decks-search" id="mocksSearch" placeholder="Search mocks, decks, templates, specs..." autocomplete="off">
+                </div>
+                <div class="mocks-industry-filter">
+                    <select id="mocksIndustryFilter" onchange="onIndustryFilterChange()">
+                        <option value="">All Industries</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mocks-decks-table-wrap">
+                <table class="mocks-decks-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 45%;">Name</th>
+                            <th style="width: 20%;">Industry</th>
+                            <th style="width: 20%;">Date Created</th>
+                            <th style="width: 15%;"></th>
+                        </tr>
+                    </thead>
+                </table>
+                <div class="mocks-decks-table-scroll" id="mocksTableBody">
+                    <!-- Rows rendered by JS -->
+                </div>
+            </div>
+            <div class="mocks-count" id="mocksCount"></div>
+            <button class="mocks-add-btn" onclick="addMockItem()">+ Add Mock or Deck</button>
+        </div>
+
+        <!-- Resource Cards -->
+        <div class="resource-cards-section">
+            <h2><span contenteditable="false" data-key="resources-heading">📂 Resources</span></h2>
+            <div class="links-grid" id="resourceCardsGrid">
+                <!-- Tools -->
+                <div class="link-category" data-card-id="tools">
+                    <h3 contenteditable="false" data-key="tools-title">🛠️ Tools</h3>
+                    <div class="link-item"><a href="#" target="_blank" data-link="tool-figma"><span class="link-icon" contenteditable="false" data-key="tool-figma-icon">🎨</span> <span contenteditable="false" data-key="tool-figma-text">Figma</span></a><button class="link-btn" onclick="editLink(event, this)">🔗</button><button class="delete-btn" onclick="deleteItem(event, this)">×</button></div>
+                    <div class="link-item"><a href="#" target="_blank" data-link="tool-unity"><span class="link-icon" contenteditable="false" data-key="tool-unity-icon">🕹️</span> <span contenteditable="false" data-key="tool-unity-text">Unity</span></a><button class="link-btn" onclick="editLink(event, this)">🔗</button><button class="delete-btn" onclick="deleteItem(event, this)">×</button></div>
+                    <div class="link-item"><a href="#" target="_blank" data-link="tool-construct"><span class="link-icon" contenteditable="false" data-key="tool-construct-icon">🎮</span> <span contenteditable="false" data-key="tool-construct-text">Construct 3</span></a><button class="link-btn" onclick="editLink(event, this)">🔗</button><button class="delete-btn" onclick="deleteItem(event, this)">×</button></div>
+                    <div class="link-item"><a href="#" target="_blank" data-link="tool-ae"><span class="link-icon" contenteditable="false" data-key="tool-ae-icon">🎬</span> <span contenteditable="false" data-key="tool-ae-text">After Effects</span></a><button class="link-btn" onclick="editLink(event, this)">🔗</button><button class="delete-btn" onclick="deleteItem(event, this)">×</button></div>
+                    <div class="link-item"><a href="#" target="_blank" data-link="tool-canva"><span class="link-icon" contenteditable="false" data-key="tool-canva-icon">📐</span> <span contenteditable="false" data-key="tool-canva-text">Canva</span></a><button class="link-btn" onclick="editLink(event, this)">🔗</button><button class="delete-btn" onclick="deleteItem(event, this)">×</button></div>
+                    <button class="add-row-btn" onclick="addLinkItem(this)">+</button>
+                </div>
+            </div>
+            <button class="add-row-btn" id="addCardBtn" onclick="addResourceCard()" style="margin-top: 16px;">+ Add Card</button>
+        </div>
+
+        <!-- Callout -->
+        <div class="callout">
+            <div class="callout-icon">💡</div>
+            <div class="callout-content">
+                <h3 contenteditable="false" data-key="callout-title">Need a Playable, Mock, or Mini Game?</h3>
+                <p contenteditable="false" data-key="callout-text">Submit a creative brief on #creative-hub or reach out to any team member above to kick off a new project.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flag Picker Dropdown -->
+    <div class="flag-picker" id="flagPicker">
+        <div class="flag-picker-search">
+            <input type="text" id="flagSearch" placeholder="Search country..." autocomplete="off">
+        </div>
+        <div class="flag-picker-list" id="flagList"></div>
+    </div>
+
+    <!-- Emoji Picker Dropdown -->
+    <div class="emoji-picker" id="emojiPicker">
+        <div class="emoji-picker-search">
+            <input type="text" id="emojiSearch" placeholder="Search emoji..." autocomplete="off">
+            <div class="emoji-paste-row">
+                <input type="text" id="emojiPasteInput" placeholder="Paste any emoji here..." autocomplete="off">
+                <button id="emojiPasteBtn" onclick="applyPastedEmoji()">Apply</button>
+            </div>
+        </div>
+        <div class="emoji-picker-categories" id="emojiCategories"></div>
+        <div class="emoji-picker-grid" id="emojiGrid"></div>
+    </div>
+
+    <script>
+        // ========== COUNTRY FLAGS DATA ==========
+        const countries = [
+            { code: 'AF', name: 'Afghanistan', emoji: '🇦🇫' },
+            { code: 'AL', name: 'Albania', emoji: '🇦🇱' },
+            { code: 'DZ', name: 'Algeria', emoji: '🇩🇿' },
+            { code: 'AR', name: 'Argentina', emoji: '🇦🇷' },
+            { code: 'AU', name: 'Australia', emoji: '🇦🇺' },
+            { code: 'AT', name: 'Austria', emoji: '🇦🇹' },
+            { code: 'BE', name: 'Belgium', emoji: '🇧🇪' },
+            { code: 'BR', name: 'Brazil', emoji: '🇧🇷' },
+            { code: 'CA', name: 'Canada', emoji: '🇨🇦' },
+            { code: 'CL', name: 'Chile', emoji: '🇨🇱' },
+            { code: 'CN', name: 'China', emoji: '🇨🇳' },
+            { code: 'CO', name: 'Colombia', emoji: '🇨🇴' },
+            { code: 'HR', name: 'Croatia', emoji: '🇭🇷' },
+            { code: 'CZ', name: 'Czech Republic', emoji: '🇨🇿' },
+            { code: 'DK', name: 'Denmark', emoji: '🇩🇰' },
+            { code: 'EG', name: 'Egypt', emoji: '🇪🇬' },
+            { code: 'FI', name: 'Finland', emoji: '🇫🇮' },
+            { code: 'FR', name: 'France', emoji: '🇫🇷' },
+            { code: 'DE', name: 'Germany', emoji: '🇩🇪' },
+            { code: 'GR', name: 'Greece', emoji: '🇬🇷' },
+            { code: 'HK', name: 'Hong Kong', emoji: '🇭🇰' },
+            { code: 'HU', name: 'Hungary', emoji: '🇭🇺' },
+            { code: 'IN', name: 'India', emoji: '🇮🇳' },
+            { code: 'ID', name: 'Indonesia', emoji: '🇮🇩' },
+            { code: 'IE', name: 'Ireland', emoji: '🇮🇪' },
+            { code: 'IL', name: 'Israel', emoji: '🇮🇱' },
+            { code: 'IT', name: 'Italy', emoji: '🇮🇹' },
+            { code: 'JP', name: 'Japan', emoji: '🇯🇵' },
+            { code: 'KR', name: 'South Korea', emoji: '🇰🇷' },
+            { code: 'MY', name: 'Malaysia', emoji: '🇲🇾' },
+            { code: 'MX', name: 'Mexico', emoji: '🇲🇽' },
+            { code: 'NL', name: 'Netherlands', emoji: '🇳🇱' },
+            { code: 'NZ', name: 'New Zealand', emoji: '🇳🇿' },
+            { code: 'NO', name: 'Norway', emoji: '🇳🇴' },
+            { code: 'PK', name: 'Pakistan', emoji: '🇵🇰' },
+            { code: 'PH', name: 'Philippines', emoji: '🇵🇭' },
+            { code: 'PL', name: 'Poland', emoji: '🇵🇱' },
+            { code: 'PT', name: 'Portugal', emoji: '🇵🇹' },
+            { code: 'RO', name: 'Romania', emoji: '🇷🇴' },
+            { code: 'RU', name: 'Russia', emoji: '🇷🇺' },
+            { code: 'SA', name: 'Saudi Arabia', emoji: '🇸🇦' },
+            { code: 'SG', name: 'Singapore', emoji: '🇸🇬' },
+            { code: 'ZA', name: 'South Africa', emoji: '🇿🇦' },
+            { code: 'ES', name: 'Spain', emoji: '🇪🇸' },
+            { code: 'SE', name: 'Sweden', emoji: '🇸🇪' },
+            { code: 'CH', name: 'Switzerland', emoji: '🇨🇭' },
+            { code: 'TW', name: 'Taiwan', emoji: '🇹🇼' },
+            { code: 'TH', name: 'Thailand', emoji: '🇹🇭' },
+            { code: 'TR', name: 'Turkey', emoji: '🇹🇷' },
+            { code: 'UA', name: 'Ukraine', emoji: '🇺🇦' },
+            { code: 'AE', name: 'United Arab Emirates', emoji: '🇦🇪' },
+            { code: 'GB', name: 'United Kingdom', emoji: '🇬🇧' },
+            { code: 'US', name: 'United States', emoji: '🇺🇸' },
+            { code: 'VN', name: 'Vietnam', emoji: '🇻🇳' },
+            { code: 'GLOBAL', name: 'Global/International', emoji: '🌍' }
+        ];
+
+        let currentFlagTarget = null;
+
+        function initFlagPicker() {
+            const picker = document.getElementById('flagPicker');
+            const searchInput = document.getElementById('flagSearch');
+            renderFlags(countries);
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                const filtered = countries.filter(c =>
+                    c.name.toLowerCase().includes(query) ||
+                    c.code.toLowerCase().includes(query)
+                );
+                renderFlags(filtered);
+            });
+            document.addEventListener('click', (e) => {
+                if (!picker.contains(e.target) && !e.target.classList.contains('flag')) {
+                    closeFlagPicker();
+                }
+            });
+        }
+
+        function renderFlags(flagsToRender) {
+            const flagList = document.getElementById('flagList');
+            flagList.innerHTML = flagsToRender.map(c => `
+                <div class="flag-picker-item" onclick="selectFlag('${c.emoji}')">
+                    <span class="flag-emoji">${c.emoji}</span>
+                    <span class="flag-name">${c.name}</span>
+                    <span class="flag-code">${c.code}</span>
+                </div>
+            `).join('');
+        }
+
+        function openFlagPicker(flagElement, event) {
+            if (!editMode) return;
+            event.preventDefault();
+            event.stopPropagation();
+            currentFlagTarget = flagElement;
+            const picker = document.getElementById('flagPicker');
+            const searchInput = document.getElementById('flagSearch');
+            const rect = flagElement.getBoundingClientRect();
+            picker.style.top = (rect.bottom + window.scrollY + 5) + 'px';
+            picker.style.left = (rect.left + window.scrollX) + 'px';
+            picker.classList.add('active');
+            searchInput.value = '';
+            renderFlags(countries);
+            searchInput.focus();
+        }
+
+        function selectFlag(emoji) {
+            if (currentFlagTarget) {
+                currentFlagTarget.textContent = emoji;
+                saveToLocalStorage(collectData());
+            }
+            closeFlagPicker();
+        }
+
+        function closeFlagPicker() {
+            const picker = document.getElementById('flagPicker');
+            picker.classList.remove('active');
+            currentFlagTarget = null;
+        }
+
+        function setupFlagClickHandlers() {
+            document.querySelectorAll('.team-member .flag').forEach(flag => {
+                flag.addEventListener('click', (e) => openFlagPicker(flag, e));
+            });
+        }
+
+        // ========== EMOJI PICKER ==========
+        const emojiData = {
+            'Smileys': ['😀', '😃', '😄', '😁', '😅', '😂', '🤣', '😊', '😇', '🙂', '😉', '😌', '😍', '🥰', '😘', '😋', '😎', '🤩', '🥳', '😏', '🤔', '🤨', '😐', '😑', '😶', '🙄', '😬', '😮', '🤯', '😱', '🥵', '🥶', '😈', '👿', '💀', '👻', '👽', '🤖', '💩', '😺', '😸', '😹', '😻', '😼', '😽', '🙀', '😿', '😾'],
+            'Gestures': ['👋', '🤚', '🖐️', '✋', '🖖', '👌', '🤌', '🤏', '✌️', '🤞', '🤟', '🤘', '🤙', '👈', '👉', '👆', '👇', '☝️', '👍', '👎', '✊', '👊', '🤛', '🤜', '👏', '🙌', '👐', '🤲', '🤝', '🙏', '💪', '🦾', '🖕', '✍️', '🤳', '💅'],
+            'People': ['👶', '👧', '🧒', '👦', '👩', '🧑', '👨', '👩‍🦱', '👨‍🦱', '👩‍🦰', '👨‍🦰', '👱‍♀️', '👱‍♂️', '👩‍🦳', '👨‍🦳', '👩‍🦲', '👨‍🦲', '🧔', '👵', '🧓', '👴', '👲', '👳‍♀️', '👳‍♂️', '🧕', '👮‍♀️', '👮‍♂️', '👷‍♀️', '👷‍♂️', '💂‍♀️', '💂‍♂️', '🕵️‍♀️', '🕵️‍♂️', '👩‍⚕️', '👨‍⚕️', '👩‍🌾', '👨‍🌾', '👩‍🍳', '👨‍🍳', '👩‍🎓', '👨‍🎓', '👩‍🎤', '👨‍🎤', '👩‍🏫', '👨‍🏫', '👩‍🏭', '👨‍🏭', '👩‍💻', '👨‍💻', '👩‍💼', '👨‍💼', '👩‍🔧', '👨‍🔧', '👩‍🔬', '👨‍🔬', '👩‍🎨', '👨‍🎨', '👩‍🚒', '👨‍🚒', '👩‍✈️', '👨‍✈️', '👩‍🚀', '👨‍🚀', '👩‍⚖️', '👨‍⚖️'],
+            'Objects': ['📱', '💻', '🖥️', '🖨️', '⌨️', '🖱️', '💽', '💾', '💿', '📀', '📼', '📷', '📸', '📹', '🎥', '📽️', '🎬', '📺', '📻', '🎙️', '🎚️', '🎛️', '⏱️', '⏲️', '⏰', '📡', '🔋', '🔌', '💡', '🔦', '💸', '💵', '💰', '💳', '💎', '⚖️', '🔧', '🔨', '🛠️', '⚙️', '🔑', '🗝️', '🚪', '🖼️', '🛍️', '🛒', '🎁', '🎈', '🎀', '🎊', '🎉', '✉️', '📩', '📨', '📧', '💌', '📦', '🏷️', '📜', '📃', '📄', '📑', '📊', '📈', '📉', '📋', '📁', '📂', '🗂️', '📰', '📓', '📔', '📒', '📕', '📗', '📘', '📙', '📚', '📖', '🔖', '🔗', '📎', '🖇️', '📐', '📏', '📌', '📍', '✂️', '🖊️', '🖋️', '✒️', '🖌️', '🖍️', '📝', '✏️', '🔍', '🔎', '🔒', '🔓'],
+            'Nature': ['🐶', '🐱', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼', '🐨', '🐯', '🦁', '🐮', '🐷', '🐸', '🐵', '🐔', '🐧', '🐦', '🦆', '🦅', '🦉', '🦋', '🐌', '🐞', '🐢', '🐍', '🐙', '🐬', '🐳', '🐋', '🦈', '🐊', '🐘', '🦒', '🐎', '🐕', '🐈', '🌵', '🎄', '🌲', '🌳', '🌴', '🌱', '🌿', '☘️', '🍀', '🍃', '🍂', '🍁', '🌺', '🌸', '🌼', '🌻', '🌞', '🌈', '☀️', '⛅', '☁️', '❄️', '💧', '🌊'],
+            'Food': ['🍏', '🍎', '🍐', '🍊', '🍋', '🍌', '🍉', '🍇', '🍓', '🍈', '🍒', '🍑', '🍍', '🥝', '🍅', '🍆', '🥑', '🥦', '🌽', '🥕', '🍞', '🧀', '🍳', '🥞', '🍗', '🍖', '🌭', '🍔', '🍟', '🍕', '🥪', '🌮', '🌯', '🥗', '🍝', '🍜', '🍣', '🍱', '🍦', '🎂', '🍰', '🍩', '🍪', '☕', '🍵', '🍺', '🍷', '🍸', '🍹'],
+            'Activities': ['⚽', '🏀', '🏈', '⚾', '🎾', '🏐', '🎱', '🏓', '🏸', '⛳', '🏹', '🎣', '🥊', '🎽', '🛹', '🎿', '🏂', '🏋️‍♀️', '🤸‍♀️', '🏄‍♀️', '🏊‍♀️', '🚴‍♀️', '🏆', '🥇', '🥈', '🥉', '🏅', '🎖️', '🎫', '🎪', '🎭', '🎨', '🎬', '🎤', '🎧', '🎼', '🎹', '🎷', '🎺', '🎸', '🎻', '🎲', '♟️', '🎯', '🎳', '🎮', '🎰', '🧩'],
+            'Travel': ['🚗', '🚕', '🚙', '🚌', '🏎️', '🚓', '🚑', '🚒', '🚐', '🚚', '🚜', '🛴', '🚲', '🛵', '🏍️', '🚨', '🚃', '🚄', '🚅', '✈️', '🛫', '🛬', '🚀', '🛸', '🚁', '⛵', '🚤', '🛳️', '🚢', '🗺️', '🗿', '🗽', '🗼', '🏰', '🏟️', '🎡', '🎢', '⛲', '🏖️', '🏝️', '🌋', '⛰️', '🏔️', '🏕️', '🏠', '🏢', '🏬', '🏥', '🏦', '🏪', '🏫', '🌅', '🌄', '🌇', '🌆', '🏙️', '🌃', '🌌', '🌉'],
+            'Symbols': ['❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎', '💔', '❣️', '💕', '💞', '💓', '💗', '💖', '💘', '💝', '💟', '❌', '⭕', '🛑', '⛔', '💯', '❗', '❕', '❓', '❔', '⚠️', '🔅', '🔆', '♻️', '✅', '❇️', '✳️', '❎', '🌐', '💠', '🌀', '💤', '🚹', '🚺', '🚻', '🚮', '🔣', 'ℹ️', '🔤', '🔡', '🔠', '🆕', '🆓', '🔢', '▶️', '⏸️', '⏹️', '⏺️', '⏭️', '⏮️', '➡️', '⬅️', '⬆️', '⬇️', '↗️', '↘️', '↙️', '↖️', '🔀', '🔁', '🔂', '🔄', '🎵', '🎶', '➕', '➖', '✖️', '♾️', '💲', '™️', '©️', '®️', '✔️', '☑️', '🔘', '🔴', '🟠', '🟡', '🟢', '🔵', '🟣', '⚫', '⚪', '🔺', '🔻', '🔸', '🔹', '🔶', '🔷', '🔳', '🔲', '🔔', '🔕', '📣', '📢', '💬', '💭', '🗯️', '♠️', '♣️', '♥️', '♦️']
+        };
+
+        const emojiKeywords = {
+            '📋': ['clipboard', 'document', 'list', 'form'],
+            '📄': ['document', 'page', 'file', 'paper'],
+            '📁': ['folder', 'directory', 'files'],
+            '📂': ['folder', 'open', 'directory'],
+            '📊': ['chart', 'graph', 'statistics', 'data', 'analytics'],
+            '📈': ['chart', 'growth', 'increase', 'trending'],
+            '📉': ['chart', 'decrease', 'down', 'decline'],
+            '📝': ['note', 'memo', 'write', 'edit'],
+            '📌': ['pin', 'location', 'mark'],
+            '📎': ['paperclip', 'attachment', 'link'],
+            '🔗': ['link', 'chain', 'url', 'connection'],
+            '🎮': ['game', 'gaming', 'controller', 'play', 'video game'],
+            '🎯': ['target', 'goal', 'dart', 'aim', 'bullseye'],
+            '🎬': ['movie', 'film', 'video', 'cinema', 'action'],
+            '🎥': ['camera', 'video', 'film', 'movie'],
+            '📺': ['tv', 'television', 'screen', 'monitor', 'ctv'],
+            '📱': ['phone', 'mobile', 'smartphone', 'device'],
+            '💻': ['laptop', 'computer', 'pc', 'device'],
+            '🖥️': ['desktop', 'computer', 'monitor', 'screen'],
+            '💡': ['idea', 'light', 'bulb', 'tip', 'hint'],
+            '🔧': ['tool', 'wrench', 'settings', 'fix', 'repair'],
+            '🛠️': ['tools', 'settings', 'build', 'construct'],
+            '⚙️': ['gear', 'settings', 'config', 'cog'],
+            '🔑': ['key', 'password', 'access', 'security'],
+            '🔒': ['lock', 'security', 'private', 'secure'],
+            '💰': ['money', 'cash', 'finance', 'dollar', 'price'],
+            '📸': ['camera', 'photo', 'picture', 'snapshot', 'screenshot'],
+            '🖼️': ['picture', 'image', 'frame', 'photo'],
+            '🎨': ['art', 'palette', 'design', 'creative', 'paint'],
+            '✨': ['sparkle', 'new', 'magic', 'star'],
+            '⭐': ['star', 'favorite', 'rating'],
+            '🔥': ['fire', 'hot', 'trending', 'popular'],
+            '⚡': ['lightning', 'fast', 'electric', 'power'],
+            '✅': ['check', 'done', 'complete', 'verified', 'yes'],
+            '❌': ['cross', 'no', 'delete', 'remove', 'wrong'],
+            '❓': ['question', 'help', 'faq', 'ask'],
+            '⚠️': ['warning', 'alert', 'caution'],
+            'ℹ️': ['info', 'information', 'about'],
+            '📢': ['announcement', 'speaker', 'broadcast', 'megaphone'],
+            '🔔': ['bell', 'notification', 'alert', 'reminder'],
+            '📅': ['calendar', 'date', 'schedule', 'event'],
+            '🚀': ['rocket', 'launch', 'fast', 'startup', 'growth'],
+            '🌍': ['globe', 'world', 'earth', 'global', 'international'],
+            '🏆': ['trophy', 'winner', 'award', 'champion', 'success'],
+            '👤': ['user', 'person', 'profile', 'account', 'influencer'],
+            '👥': ['users', 'people', 'group', 'team'],
+            '🤖': ['robot', 'bot', 'ai', 'automation'],
+            '💬': ['chat', 'message', 'comment', 'speech', 'talk'],
+            '📧': ['email', 'mail', 'message', 'envelope'],
+            '🔍': ['search', 'magnify', 'find', 'zoom'],
+            '⚔️': ['swords', 'battle', 'fight', 'fortnite', 'combat'],
+            '🎉': ['party', 'celebration', 'tada', 'congrats'],
+            '💎': ['diamond', 'gem', 'premium', 'valuable'],
+            '🧩': ['puzzle', 'piece', 'game', 'fit'],
+            '🎲': ['dice', 'game', 'random', 'chance'],
+            '🏢': ['office', 'building', 'business'],
+            '🎓': ['graduation', 'education', 'school', 'university'],
+            '📚': ['books', 'library', 'reading', 'education'],
+            '💼': ['briefcase', 'business', 'work', 'job'],
+            '🖌️': ['paintbrush', 'art', 'design', 'creative'],
+            '🖍️': ['crayon', 'draw', 'color', 'art'],
+            '✍️': ['writing', 'hand', 'compose', 'author'],
+            '🔤': ['abc', 'letters', 'font', 'typography', 'text'],
+            '🕹️': ['joystick', 'game', 'arcade', 'controller']
+        };
+
+        let currentEmojiTarget = null;
+        let currentEmojiCategory = 'Smileys';
+
+        function initEmojiPicker() {
+            const picker = document.getElementById('emojiPicker');
+            const searchInput = document.getElementById('emojiSearch');
+            const categoriesContainer = document.getElementById('emojiCategories');
+
+            const categoryIcons = {
+                'Smileys': '😀', 'Gestures': '👋', 'People': '👤', 'Objects': '📱',
+                'Nature': '🌿', 'Food': '🍕', 'Activities': '⚽', 'Travel': '🚗', 'Symbols': '❤️'
+            };
+
+            categoriesContainer.innerHTML = Object.keys(emojiData).map(cat => `
+                <button class="emoji-category-btn ${cat === currentEmojiCategory ? 'active' : ''}"
+                        onclick="selectEmojiCategory('${cat}')" title="${cat}">
+                    ${categoryIcons[cat] || '📁'}
+                </button>
+            `).join('');
+
+            renderEmojis(emojiData[currentEmojiCategory]);
+
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                if (query === '') {
+                    renderEmojis(emojiData[currentEmojiCategory]);
+                    return;
+                }
+                const results = [];
+                Object.keys(emojiData).forEach(cat => {
+                    emojiData[cat].forEach(emoji => {
+                        const keywords = emojiKeywords[emoji] || [];
+                        if (keywords.some(kw => kw.includes(query)) || emoji.includes(query)) {
+                            if (!results.includes(emoji)) results.push(emoji);
+                        }
+                    });
+                });
+                renderEmojis(results.length > 0 ? results : ['No results']);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!picker.contains(e.target) && !e.target.classList.contains('link-icon')) {
+                    closeEmojiPicker();
+                }
+            });
+        }
+
+        function selectEmojiCategory(category) {
+            currentEmojiCategory = category;
+            document.querySelectorAll('.emoji-category-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.title === category);
+            });
+            renderEmojis(emojiData[category]);
+            document.getElementById('emojiSearch').value = '';
+        }
+
+        function renderEmojis(emojis) {
+            const grid = document.getElementById('emojiGrid');
+            if (emojis[0] === 'No results') {
+                grid.innerHTML = '<div style="grid-column: span 8; text-align: center; color: #787774; padding: 20px;">No emojis found</div>';
+                return;
+            }
+            grid.innerHTML = emojis.map(emoji => `
+                <div class="emoji-item" onclick="selectEmoji('${emoji}')">${emoji}</div>
+            `).join('');
+        }
+
+        function openEmojiPicker(iconElement, event) {
+            if (!editMode) return;
+            event.preventDefault();
+            event.stopPropagation();
+            currentEmojiTarget = iconElement;
+            const picker = document.getElementById('emojiPicker');
+            const searchInput = document.getElementById('emojiSearch');
+            const rect = iconElement.getBoundingClientRect();
+            picker.style.top = (rect.bottom + window.scrollY + 5) + 'px';
+            picker.style.left = Math.max(10, rect.left + window.scrollX - 100) + 'px';
+            picker.classList.add('active');
+            searchInput.value = '';
+            document.getElementById('emojiPasteInput').value = '';
+            selectEmojiCategory('Objects');
+            searchInput.focus();
+        }
+
+        function selectEmoji(emoji) {
+            if (currentEmojiTarget) {
+                currentEmojiTarget.textContent = emoji;
+                saveToLocalStorage(collectData());
+            }
+            closeEmojiPicker();
+        }
+
+        function applyPastedEmoji() {
+            const input = document.getElementById('emojiPasteInput');
+            const text = input.value.trim();
+            if (text && currentEmojiTarget) {
+                currentEmojiTarget.textContent = text.substring(0, 2);
+                saveToLocalStorage(collectData());
+                closeEmojiPicker();
+            }
+        }
+
+        function closeEmojiPicker() {
+            const picker = document.getElementById('emojiPicker');
+            picker.classList.remove('active');
+            currentEmojiTarget = null;
+            document.getElementById('emojiPasteInput').value = '';
+        }
+
+        function setupEmojiIcon(icon) {
+            icon.setAttribute('data-emoji-setup', 'true');
+            icon.addEventListener('click', (e) => openEmojiPicker(icon, e));
+            icon.addEventListener('paste', (e) => {
+                if (!editMode) return;
+                e.preventDefault();
+                const text = (e.clipboardData || window.clipboardData).getData('text').trim();
+                if (text) {
+                    icon.textContent = text.substring(0, 2);
+                    saveToLocalStorage(collectData());
+                }
+            });
+        }
+
+        function setupEmojiIconHandlers() {
+            document.querySelectorAll('.link-icon').forEach(icon => {
+                if (!icon.hasAttribute('data-emoji-setup')) {
+                    setupEmojiIcon(icon);
+                }
+            });
+        }
+
+        // ========== AUTO INITIALS ==========
+        function getInitials(name) {
+            if (!name || name.trim() === '') return '??';
+            const words = name.trim().split(/\s+/);
+            if (words.length === 1) return words[0].substring(0, 2).toUpperCase();
+            return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+        }
+
+        function updateAvatarInitials(nameElement) {
+            const teamMember = nameElement.closest('.team-member');
+            if (!teamMember) return;
+            const avatar = teamMember.querySelector('.avatar');
+            if (!avatar) return;
+            avatar.textContent = getInitials(nameElement.textContent.trim());
+        }
+
+        function setupAutoInitials() {
+            document.querySelectorAll('.team-member').forEach(member => {
+                const nameSpan = member.querySelector('.name span[data-key$="-name"]');
+                if (nameSpan && !nameSpan.hasAttribute('data-initials-setup')) {
+                    nameSpan.setAttribute('data-initials-setup', 'true');
+                    nameSpan.addEventListener('input', () => updateAvatarInitials(nameSpan));
+                    nameSpan.addEventListener('blur', () => updateAvatarInitials(nameSpan));
+                }
+            });
+        }
+
+        function refreshAllAvatarInitials() {
+            document.querySelectorAll('.team-member').forEach(member => {
+                const nameSpan = member.querySelector('.name span[data-key$="-name"]');
+                const avatar = member.querySelector('.avatar');
+                if (nameSpan && avatar) {
+                    const name = nameSpan.textContent.trim();
+                    if (name && name !== 'New Member' && name !== 'Team Member') {
+                        avatar.textContent = getInitials(name);
+                    }
+                }
+            });
+        }
+
+        // ========== SUPABASE CONFIG ==========
+        const SUPABASE_URL = 'https://rbeclwvliwfbafabvumk.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJiZWNsd3ZsaXdmYmFmYWJ2dW1rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc2ODY2MTQsImV4cCI6MjA4MzI2MjYxNH0.TQnkL0XdKdLD6W20Cw6a8V1ip8F8RFXp2BmRAqmzzMQ';
+
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        let editMode = false;
+        let saveTimeout = null;
+        let dynamicItems = [];
+        let deletedStaticItems = [];
+
+        // ========== MOCKS & DECKS TABLE ==========
+        const MOCK_TYPES = [
+            { value: 'mock', label: 'Mock', css: 'tag-mock' },
+            { value: 'deck', label: 'Deck', css: 'tag-deck' },
+            { value: 'template', label: 'Template', css: 'tag-template' },
+            { value: 'spec', label: 'Spec', css: 'tag-spec' },
+            { value: 'asset', label: 'Asset', css: 'tag-asset' },
+            { value: 'guide', label: 'Guide', css: 'tag-guide' }
+        ];
+
+        const INDUSTRIES = [
+            'Gaming', 'E-Commerce', 'FMCG', 'Automotive', 'Finance',
+            'Entertainment', 'Tech', 'Travel', 'Food & Beverage', 'Fashion',
+            'Telco', 'Healthcare', 'Education', 'Sports', 'General'
+        ];
+
+        const MAX_VISIBLE_ROWS = 200;
+
+        // Default seed data
+        let mocksTableData = [
+            { id: 'mock-import-1', icon: '📊', name: '19 Crimes', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/187X-dFwFXDw40OEarD9eW9MZNr6LnvD7ROxWRENjziI/edit?usp=drivesdk', dateAdded: '2025-02-12' },
+            { id: 'mock-import-2', icon: '📊', name: 'Menulog Hero Playable', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1lu3riRn52k0sFUMD084cLFceXK0H19Z87ROJToat7pU/edit?usp=drivesdk', dateAdded: '2025-02-20' },
+            { id: 'mock-import-3', icon: '📊', name: 'LLOYDS', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1yafuGy2CT14WOgxXkuIHOSIc0Ef6Tr1QdWqmmaQmxqU/edit?usp=drivesdk', dateAdded: '2025-03-04' },
+            { id: 'mock-import-4', icon: '📊', name: 'Sony Pics Karate Kid', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1XJaJ88pcDGH38XXgPEu61Ie2Z0kkN23wAWxUgcVfqew/edit?usp=drivesdk', dateAdded: '2025-02-04' },
+            { id: 'mock-import-5', icon: '📊', name: 'Veygo', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1PddVS55pTfhD3KGYsIMe_JxKqQK5B6AH99z6kKD1bYM/edit?usp=drivesdk', dateAdded: '2025-03-11' },
+            { id: 'mock-import-6', icon: '📊', name: 'Walmart', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1_3de6eN0OdrPYmpRXUfXjAZezThKZtJp2FYY2ZS9sW4/edit?usp=drivesdk', dateAdded: '2025-03-13' },
+            { id: 'mock-import-7', icon: '📊', name: 'P&G Fairy', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1Y-6mMzyLaj_JCYc-y6yfA2-CKSpVi8l0EKZI5aVgaC8/edit?usp=drivesdk', dateAdded: '2025-03-17' },
+            { id: 'mock-import-8', icon: '📊', name: 'Burger King', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1gZGN4trGdPexN5rMAfANH6I63BI2QjyfP_cdYKTl4mM/edit?usp=drivesdk', dateAdded: '2025-03-25' },
+            { id: 'mock-import-9', icon: '📊', name: 'How To Train Your Dragon', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1K1-c1BYvCuLlcHPBVVkwrZvH-G8JVb0XYdX_crWbi7w/edit?usp=drivesdk', dateAdded: '2025-04-01' },
+            { id: 'mock-import-10', icon: '📊', name: 'Heineken', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/172r0FKSQvdsY8CimKskOhyzfmGr27Pm-MuQzqd0il1U/edit?usp=drivesdk', dateAdded: '2025-04-11' },
+            { id: 'mock-import-11', icon: '📊', name: 'Kellanova', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/15T_6v9Uy8tpPR9PuQJEAArxK1ZTAjHrFTRWcoAP3abA/edit?usp=drivesdk', dateAdded: '2025-04-11' },
+            { id: 'mock-import-12', icon: '📊', name: 'Microsoft', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1q5pub7CLj69_ZSZJWXHkGf0b8kRWXuga9QB4hYF0QBU/edit?usp=drivesdk', dateAdded: '2025-04-10' },
+            { id: 'mock-import-13', icon: '📊', name: 'Vitality', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1SILzC2PzlW5oPESld8iDbSYF5ojDMmKHR_4fyQcCW8Q/edit?usp=drivesdk', dateAdded: '2025-04-14' },
+            { id: 'mock-import-14', icon: '📊', name: 'BMW', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1Nw17bVTgySUGkOW-hMg4jA2SIxduA9I2Lfe6iTw36vQ/edit?usp=drivesdk', dateAdded: '2025-04-14' },
+            { id: 'mock-import-15', icon: '📊', name: 'P&G Always', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1pVBprTLsQeLYemGCPO2xIiGtQyt2cPc1BDy8OeA79dQ/edit?usp=drivesdk', dateAdded: '2025-03-17' },
+            { id: 'mock-import-16', icon: '📊', name: 'P&G Gillette', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1cjL9j6KXKpthUpLr-hq6VP88GS9S_IWDiSswdqn-OGo/edit?usp=drivesdk', dateAdded: '2025-03-17' },
+            { id: 'mock-import-17', icon: '📊', name: 'Burger King Gourmet Kings', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/144g4hvTV-H53iFuRHwmASLfSYk9mFwzuIjT2Q19xpMk/edit?usp=drivesdk', dateAdded: '2025-06-27' },
+            { id: 'mock-import-18', icon: '📊', name: 'Currys', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/18Knxx75dIH5dyQ-thmbNZyaX4ug_WyJA-hQfUGD4blY/edit?usp=drivesdk', dateAdded: '2025-03-17' },
+            { id: 'mock-import-19', icon: '📊', name: 'Casillero del Diablo wines', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1GOnbcF81q5_jHhRuPKEs2G958lXvntzLJulsXtirB2M/edit?usp=drivesdk', dateAdded: '2025-07-07' },
+            { id: 'mock-import-20', icon: '📊', name: 'McDonalds Grinch', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1DsGAONgy8TrH82FD0aIIs-fhFfgXeOvx_vJ225tH8RM/edit?usp=drivesdk', dateAdded: '2025-07-16' },
+            { id: 'mock-import-21', icon: '📊', name: 'Kia', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1_y7jEYgxhWLNGoYAek73wLHKuKIhjUV7Heg6k7QXq4k/edit?usp=drivesdk', dateAdded: '2025-03-17' },
+            { id: 'mock-import-22', icon: '📊', name: 'Converse', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/185RA2i7MVn8xQhVLwEhevpbz8_S1jaROFP79a5Cuxss/edit?usp=drivesdk', dateAdded: '2025-07-29' },
+            { id: 'mock-import-23', icon: '📊', name: 'Boots UK', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1iJMvJJOkidOy3JE2_LlnAyk-ADzAdWekrrd9smrS1oA/edit?usp=drivesdk', dateAdded: '2025-07-29' },
+            { id: 'mock-import-24', icon: '📊', name: 'Shell Havas', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1HwI6uhYH2jAIueCTuipa2970XWq_DDs4TA_yExVu594/edit?usp=drivesdk', dateAdded: '2025-08-01' },
+            { id: 'mock-import-25', icon: '📊', name: 'EDF Energy', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1eeuEUIvUBbNbpJj60TYopUsbSDu3bU-B4DKXu3qUYVw/edit?usp=drivesdk', dateAdded: '2025-08-01' },
+            { id: 'mock-import-26', icon: '📊', name: 'Kia Havas', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1Hz03aiBsrDIot_52N7tq9CYdToDivjsbeBD3WzLdNfE/edit?usp=drivesdk', dateAdded: '2025-08-01' },
+            { id: 'mock-import-27', icon: '📊', name: 'Hyundai Havas', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1Hw95_MxIPTw8DpryYbun2-tyckEuh9ZX4LVSjhZks5c/edit?usp=drivesdk', dateAdded: '2025-08-01' },
+            { id: 'mock-import-28', icon: '📊', name: 'MI Wenzels Bakery', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1WweeAwGQMaYArEZ0TVeqyCNlfWh_syMLMuhvDcXQO4g/edit?usp=drivesdk', dateAdded: '2025-08-05' },
+            { id: 'mock-import-29', icon: '📊', name: 'VOXI', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1RduwzS2oeEH1rZEvcCgbMEiRidEKoX1j-jc5_HYbA9Y/edit?usp=drivesdk', dateAdded: '2025-07-29' },
+            { id: 'mock-import-30', icon: '📊', name: 'Asda', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1Zq88P8y7ntkZJhy0gWukeoub99oqFBfFm4HHPCJJWOI/edit?usp=drivesdk', dateAdded: '2025-03-19' },
+            { id: 'mock-import-31', icon: '📊', name: 'TryPinter', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1joxxJL2QYpshLRkFixgQuAf5WG5pN6DUB-meD0j_cuQ/edit?usp=drivesdk', dateAdded: '2025-08-07' },
+            { id: 'mock-import-32', icon: '📊', name: 'MI PCUK', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/12_JiAN8JyCsk4fszWS0WgYM02ome5ag0h6gZ2MN5eQ4/edit?usp=drivesdk', dateAdded: '2025-08-05' },
+            { id: 'mock-import-33', icon: '📊', name: 'Uber Eats', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/15aVngu-FODMioGM8yQZHrWL2gnRTVRKlnSeE7NswTVU/edit?usp=drivesdk', dateAdded: '2025-09-17' },
+            { id: 'mock-import-34', icon: '📊', name: 'Nissan EU', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1NmXZTKTstmUXz1gihiJnfnjQADA4Tacg11nFRtciWvQ/edit?usp=drivesdk', dateAdded: '2025-02-20' },
+            { id: 'mock-import-35', icon: '📊', name: 'XBOX GamePass Carat', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1e6iaf8KoJTm4vbHEAjAXNqBbvjZBSkjsEU1aQZWCIIc/edit?usp=drivesdk', dateAdded: '2025-10-17' },
+            { id: 'mock-import-36', icon: '📊', name: 'FordUK', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1WFHpIGbRAHXuo7R4xUxpJhKNs0_7k3ee7Phc9SY9fA0/edit?usp=drivesdk', dateAdded: '2025-10-01' },
+            { id: 'mock-import-37', icon: '📊', name: 'Voxi', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/13QPz68egDjgP0fB18rN7WxJHk7fGaP8uA4J43eodfwo/edit?usp=drivesdk', dateAdded: '2025-11-13' },
+            { id: 'mock-import-38', icon: '📊', name: 'Lyca Mobile', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1jCkH6GV1aRUXe8AUXcHFD-bkZ5ZxzSMVwlcKNwsTQdw/edit?usp=drivesdk', dateAdded: '2025-12-03' },
+            { id: 'mock-import-39', icon: '📊', name: 'Visa', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1Ln17s6eR_gGoGcW0cC7VJNSWcVdCq0fEsQMg65vX-D8/edit?usp=drivesdk', dateAdded: '2025-12-03' },
+            { id: 'mock-import-40', icon: '📊', name: 'Lotte Choco Pie', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/18pAA_8AXlyXPLbns1XXFFaSleKHWv8SHZaRTUwPamkw/edit?usp=drivesdk', dateAdded: '2025-12-05' },
+            { id: 'mock-import-41', icon: '📊', name: 'Burger King Jan', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1PR6f4If3kV0nhsKjwap03HxKKj-RXAQx5Le7vTY04II/edit?usp=drivesdk', dateAdded: '2026-01-27' },
+            { id: 'mock-import-42', icon: '📊', name: 'Super Mario Movie', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1qO7Nvw9DPYYKOri1xc8rZaYAuFLzK4WBBMjLElSwcN8/edit?usp=drivesdk', dateAdded: '2026-02-02' },
+            { id: 'mock-import-43', icon: '📊', name: 'Essence x Roblox', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/107qaItDNOVNk8BFMm2r-CWp7CyidyI6xzg1ly8NebMQ/edit?usp=drivesdk', dateAdded: '2026-02-03' },
+            { id: 'mock-import-44', icon: '📊', name: 'Shoes & Sox Revised', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1fplCDVrtGcbOIPo1Znbroajj1mos96sXPKn3MbBwgHI/edit?usp=drivesdk', dateAdded: '2026-02-18' },
+            { id: 'mock-import-45', icon: '📊', name: 'Adobe', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1Gz0wjcXAEj3VZ1yW4OCJyDOhrzyYRHAahPm__iEYsiE/edit?usp=drivesdk', dateAdded: '2026-03-02' },
+            { id: 'mock-import-46', icon: '📊', name: 'Unilever', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1NxzTDoVFerCfQ0d-vXViSW-cXoqtAs_XlpmItGEklQ4/edit?usp=drivesdk', dateAdded: '2025-09-05' },
+            { id: 'mock-import-47', icon: '📊', name: 'Essentia Mocks', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/14RpR2ik3E8AhjBYFblkZvFz9MSopuMMyecguSe_3GcY/edit?usp=drivesdk', dateAdded: '2026-03-04' },
+            { id: 'mock-import-48', icon: '📊', name: 'FordUK', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1trzpgnznqHGMDU3lFv03lo-q0e26OBez65wWOgBg56E/edit?usp=drivesdk', dateAdded: '2025-10-01' },
+            { id: 'mock-import-49', icon: '📊', name: 'CFIA', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1r1QgcfuqcEQsrjyJDGVFdh3IoS7oL4elmdywYNR0_o4/edit?usp=drivesdk', dateAdded: '2025-02-12' },
+            { id: 'mock-import-50', icon: '📊', name: 'LLOYDS', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1QNhb0rxAKYq7fs9wJ3GYjw94zJGwrcLzNQPHdtGGwkk/edit?usp=drivesdk', dateAdded: '2025-03-04' },
+            { id: 'mock-import-51', icon: '📊', name: 'MI Woodland', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1n46abf2jMyGKzU0yZ7UdEBV0LbRQ84I-GRFbyY1UMD0/edit?usp=drivesdk', dateAdded: '2025-08-05' },
+            { id: 'mock-import-52', icon: '📊', name: 'Mini-Game Hyundai', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1RQpa49fgM9JP6arLA_kVBtPfW9KXklJKB2LIXqB_9ns/edit?usp=drivesdk', dateAdded: '2026-02-10' },
+            { id: 'mock-import-53', icon: '📊', name: 'BTS- NETFLIX', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1DM3Tt3VXEyxKzhFCy4wbJZoe8jTIsu337vcMhsy_2J8/edit?usp=drivesdk', dateAdded: '2026-02-12' },
+            { id: 'mock-import-54', icon: '📊', name: 'BK Kids Eat Free Playables Mock v3', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1zlLyF1fWtychFiO0wmbCj2Z7KjNYsFQLeqgSJmvFWH4/edit?usp=drivesdk', dateAdded: '2025-05-01' },
+            { id: 'mock-import-55', icon: '📊', name: 'All Kinds Fro-yo Playable Mocks', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1xi-pWkz9UVEArMJsvdFI0LxQmaAPfwhu7WUaL8-AU6o/edit?usp=drivesdk', dateAdded: '2025-10-14' },
+            { id: 'mock-import-56', icon: '📊', name: 'All Kinds', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1GoNZPirXDObrrCnySUiQOm4EPUvjCGNbcet0OWnumsI/edit?usp=drivesdk', dateAdded: '2026-02-04' },
+            { id: 'mock-import-57', icon: '📊', name: 'Life Blood', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1eASsgkhtsrwlP0cKvi31cjk2K0r7dtc3yp8xZXvHOGA/edit?usp=drivesdk', dateAdded: '2026-01-27' },
+            { id: 'mock-import-58', icon: '📊', name: 'Dell Ad Mocks', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1pdKIcpZQlRwjW2OIYaK6BXQtIAX4NslxQaMpH6hC7zE/edit?usp=drivesdk', dateAdded: '2026-02-25' },
+            { id: 'mock-import-59', icon: '📊', name: 'Eroxon LevelUP Screenshots', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1LekRWp_4GQJehMJK971B3TVwZLo82HYHIF7a1ejFuKQ/edit?usp=drivesdk', dateAdded: '2025-03-20' },
+            { id: 'mock-import-60', icon: '📊', name: 'Condor Airlines', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1MpVUgq1icxBxuQx1E0pvfIlJNFfxHJBOUc0yU2ncY5M/edit?usp=drivesdk', dateAdded: '2026-03-02' },
+            { id: 'mock-import-61', icon: '📊', name: 'McDonalds NZ - Dunked Korean BBQ - Playables', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1bRzHYNVrA0Kj26vXVotZHeEtdYXtBxe_sdtsdUg1ftU/edit?usp=drivesdk', dateAdded: '2026-02-17' },
+            { id: 'mock-import-62', icon: '📊', name: 'Skybags', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1FKwIutyD5kdDN3f6Yl2lpzpNLX77vmBkQSEfHSUt6Ro/edit?usp=drivesdk', dateAdded: '2026-02-23' },
+            { id: 'mock-import-63', icon: '📊', name: 'NZ Blood', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/184OW_dDRvlI8AFq0cfYi2p-94nVQK8SaMmNJ_B9VvkY/edit?usp=drivesdk', dateAdded: '2026-02-06' },
+            { id: 'mock-import-64', icon: '📊', name: 'L\'Oreal', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1YWH42n3z7vTYeAYLsfoKkD4pR6g-gerAzHlTm1wZDbE/edit?usp=drivesdk', dateAdded: '2026-03-09' },
+            { id: 'mock-import-65', icon: '📊', name: 'Indigo Napptix Screengrab', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1bQ0Di47p_BJghHKatfWsxFgLK4xUIRVqcieTfGWz4OY/edit?usp=drivesdk', dateAdded: '2025-08-31' },
+            { id: 'mock-import-66', icon: '📊', name: 'Burger King - Wagyu Gourmet Playable Ad Mocks v2', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1rT2ChBAfG4xO5EPJVioPQNse_h7x-zxgVwsUbQ49pO4/edit?usp=drivesdk', dateAdded: '2025-08-11' },
+            { id: 'mock-import-67', icon: '📊', name: 'Ford Transit Mocks', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1Th1LPWv9VNyzX4L2e1ZirfKCrsrPDbibIUxHDGdkeK4/edit?usp=drivesdk', dateAdded: '2025-09-08' },
+            { id: 'mock-import-68', icon: '📊', name: 'University Of Melbourne Playable Mocks v2', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1CZt6rm7v1E48azaAzGwVdO1mxbMy9kOSjLwY1rETmQU/edit?usp=drivesdk', dateAdded: '2025-08-21' },
+            { id: 'mock-import-69', icon: '📊', name: 'Mora ML Ad', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1mouji0IFSVf1rOGZiEP9JjLq-XXeZ-A0Q9gEDRaNAV4/edit?usp=drivesdk', dateAdded: '2026-01-22' },
+            { id: 'mock-import-70', icon: '📊', name: 'Sargento Playable Ad Mocks', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1F4fhmjqtGqjVm7zvg1OhSk1vJXv716txd8AXJBuPVqU/edit?usp=drivesdk', dateAdded: '2025-08-26' },
+            { id: 'mock-import-71', icon: '📊', name: 'Shoes & Sox', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1iPonk_vzUwpATl2jRXBgUvhWXTlghFvMIqo2mikiGyQ/edit?usp=drivesdk', dateAdded: '2026-02-17' },
+            { id: 'mock-import-72', icon: '📊', name: 'Level Up - Praxis', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1un3sFouxifz2nZpADmpbD2dCcRHW_athGbbzDatUSdc/edit?usp=drivesdk', dateAdded: '2026-03-06' },
+            { id: 'mock-import-73', icon: '📊', name: 'Quick Brekkie Mini Game Mocks', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1MuJcgIdjFSbMr8OGLVGX1YhGvKaI8U3DY0hvP-hr-Ak/edit?usp=drivesdk', dateAdded: '2025-05-27' },
+            { id: 'mock-import-74', icon: '📊', name: 'LLOYDS Connect 4', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1N6nVdEsrBp38DO7IJ9AAH9NnfmUV_tI7CNXIwFXsRSw/edit?usp=drivesdk', dateAdded: '2025-03-03' },
+            { id: 'mock-import-75', icon: '📊', name: 'Dutch Govt Playable Mocks', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1TFXxlIaJuVjX5_GpMm6gSOA_BZNPADh9O2VpvwoPoVU/edit?usp=drivesdk', dateAdded: '2025-10-06' },
+            { id: 'mock-import-76', icon: '📊', name: 'Jellyfish Essence Playable Ad Mocks', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1nCocz0V51kUheN4wskYpMR0rjvpmRX-A55LNJ2O4sog/edit?usp=drivesdk', dateAdded: '2025-08-14' },
+            { id: 'mock-import-77', icon: '📊', name: 'Woolworths Mini Game Concept', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1oALN48WTFAYBfiakyN4FV6Ij0G3I2mKGW4_UVGf9cxg/edit?usp=drivesdk', dateAdded: '2025-09-15' },
+            { id: 'mock-import-78', icon: '📊', name: 'Singapore Airlines', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1ltuYI9km9SHtgMOOWqW-TUKBx7KE1ej5XdsrlCM5PIg/edit?usp=drivesdk', dateAdded: '2026-02-18' },
+            { id: 'mock-import-79', icon: '📊', name: 'LU - DJI Beveiligers', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1ghfKr2jRijbFkJpPouJ6jMRWAODAOtA369-X1gmaZTk/edit?usp=drivesdk', dateAdded: '2026-03-03' },
+            { id: 'mock-import-80', icon: '📊', name: 'Pizza hut Playable Mocks', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1A9xpcwK-_O0aYZAkLW4Vl0OVLEvYCqNnEpeuRoZVazQ/edit?usp=drivesdk', dateAdded: '2025-10-08' },
+            { id: 'mock-import-81', icon: '📊', name: 'Jumbo Toys Playable Mocks v2', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/14Cta_gG1WQnERYlcW4S1RkeBcSioGJphmKAfGCS40xs/edit?usp=drivesdk', dateAdded: '2025-10-17' },
+            { id: 'mock-import-82', icon: '📊', name: 'Nivea Playables Mock', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/17KADY2PqBmu7FkH4an1ST2ghVcgqH7NWUyTjEnzRYk4/edit?usp=drivesdk', dateAdded: '2025-05-20' },
+            { id: 'mock-import-83', icon: '📊', name: 'Cooper - Eroxon Match The Moments v2', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1fZfEjhD2GLDAe1zLvw99nAnyygczlPHm7oNwNWLpOXU/edit?usp=drivesdk', dateAdded: '2025-03-19' },
+            { id: 'mock-import-84', icon: '📊', name: 'Guinness (Rugby Playable Mock)', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1c8fSvPtztjcPqgU3lfrAK7AsXyfZSDLxjfARHyMX7Ac/edit?usp=drivesdk', dateAdded: '2026-02-09' },
+            { id: 'mock-import-85', icon: '📊', name: 'Frisian Flag Rich Media Playable', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1KrQnNcgR1-Ffp5B_f5uXYqRRRBgbDenaSqlGX0D6_I8/edit?usp=drivesdk', dateAdded: '2026-02-19' },
+            { id: 'mock-import-86', icon: '📊', name: 'McDonalds McRibs Playable AD Mock v1', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1Lmi-LZWM1NUCj_RF5h9tVtDRx8QGBxouHkEPnt1P5Ww/edit?usp=drivesdk', dateAdded: '2025-04-14' },
+            { id: 'mock-import-87', icon: '📊', name: 'Voxi Ad', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1HJGXgBqt_-wN8L5yoDsSAdqoXwB5kDQ5it4bCgbpVcI/edit?usp=drivesdk', dateAdded: '2026-01-30' },
+            { id: 'mock-import-88', icon: '📊', name: 'VattenFall MiniGame Campaign Playable Mocks', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1B9W6GMrkN7BDMTeRlD7OHl2LnP9tWWCSS3kP_h7AlLk/edit?usp=drivesdk', dateAdded: '2025-07-30' },
+            { id: 'mock-import-89', icon: '📊', name: 'Shell Playables Mock', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1ExE_2YyGR2_EC_k9FGDe6-Umpx2-OwJvZQk_9H_N33k/edit?usp=drivesdk', dateAdded: '2025-05-12' },
+            { id: 'mock-import-90', icon: '📊', name: 'Dutch Govt Q4 Playable Mocks', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1Pyy7DQJZsrtV9zGlZ7XQZoa_uJiUH7WsVK-TnELkOnM/edit?usp=drivesdk', dateAdded: '2025-10-29' },
+            { id: 'mock-import-91', icon: '📊', name: 'Hollywood Bowl iion Playable', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1w5BloxprUPgrD0KToUI2hrvY-KKiRxQjFV_AcrMLMMY/edit?usp=drivesdk', dateAdded: '2026-02-17' },
+            { id: 'mock-import-92', icon: '📊', name: 'Xbox Playable Mocks', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1Kt53Ysl_9nnvDQBDYVbEDCCCxs7-TPtdb_JohA6_qOQ/edit?usp=drivesdk', dateAdded: '2025-08-29' },
+            { id: 'mock-import-93', icon: '📊', name: 'Skore Playable Mock', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1jJOGqjLkIp1F62ifgVaTOE8_ji5AqZrjzpOVZRWtcMg/edit?usp=drivesdk', dateAdded: '2025-06-11' },
+            { id: 'mock-import-94', icon: '📊', name: 'Burger King - Kids Eat Free Playable Ad Mock', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1eKwnNTcs0acqPLfZ6bXgbUNKbAXHsRZyYPZs4UyKd9s/edit?usp=drivesdk', dateAdded: '2025-03-25' },
+            { id: 'mock-import-95', icon: '📊', name: 'UNSW Sydney Playable AD Mock v1', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1YoSv8wk1_SU_zT8OF9sIFlb9oLVXQ5QYSHjlMWBMwhw/edit?usp=drivesdk', dateAdded: '2025-04-04' },
+            { id: 'mock-import-96', icon: '📊', name: 'Forza Horizon 6 Teaser Playable Ad', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1d5FySOBdCV5usheEVp_x2ORP3v_dy6Kizg8YUXOCW3k/edit?usp=drivesdk', dateAdded: '2026-01-07' },
+            { id: 'mock-import-97', icon: '📊', name: 'Burger King Playable Ad Mock', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1S2CRqWBL3UO2oQGy7VSEGfML3QG6IwmuMJNjikC9rE8/edit?usp=drivesdk', dateAdded: '2025-03-17' },
+            { id: 'mock-import-98', icon: '📊', name: 'Swinburne University Playable Ad', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/12Pb7Sxs9hp9USoiGlKBxurelwHBvE-T6wp2UhspIj4g/edit?usp=drivesdk', dateAdded: '2026-01-19' },
+            { id: 'mock-import-99', icon: '📊', name: 'The Athlete\'s Foot AU Playable Mocks', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1AYs4eBaWBfMHI1WikFfVQW8aSfya69YAVp_KiK_oVmk/edit?usp=drivesdk', dateAdded: '2025-11-17' },
+            { id: 'mock-import-100', icon: '📊', name: 'Sargento Mini Game Mock', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1WG7O2lG7lv39ykxpfUWirV63QdlrqhGj9vwsr_K5XmU/edit?usp=drivesdk', dateAdded: '2025-08-27' },
+            { id: 'mock-import-101', icon: '📊', name: 'Wall\'s Monopoloy Mock', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/10U9RJN0Ltbfn23eutzCF9ymYqtfS-3Lq1UWQ6LzBahc/edit?usp=drivesdk', dateAdded: '2025-05-01' },
+            { id: 'mock-import-102', icon: '📊', name: 'Adidas', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/18NoFB9reemqYpOtggToYCShQoAmgziKA3_TWn5CCF2I/edit?usp=drivesdk', dateAdded: '2026-02-26' },
+            { id: 'mock-import-103', icon: '📊', name: 'Carat - Microsoft - XGP', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1DuY8FHqhix6bPaFyf3ChuAe3wSUGYAtAlXtwBMykR3c/edit?usp=drivesdk', dateAdded: '2025-08-24' },
+            { id: 'mock-import-104', icon: '📊', name: 'Frameplay x Playable vs Mini game', type: 'deck', industry: 'General', url: 'https://docs.google.com/presentation/d/1gOZ2073DAWt7N2AMUvDDQREwZCqRzlCasQ-Y_41-0vM/edit?usp=drivesdk', dateAdded: '2026-03-11' }
+        ];
+
+        let currentMockSearch = '';
+        let currentIndustryFilter = '';
+
+        function getTypeInfo(typeVal) {
+            return MOCK_TYPES.find(t => t.value === typeVal) || MOCK_TYPES[0];
+        }
+
+        function formatDate(dateStr) {
+            const d = new Date(dateStr + 'T00:00:00');
+            return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function formatMonthYear(dateStr) {
+            const d = new Date(dateStr + 'T00:00:00');
+            return d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+        }
+
+        function getFilteredMocks() {
+            let items = [...mocksTableData];
+            // Sort by date descending (recent first)
+            items.sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+
+            // Filter by industry dropdown
+            if (currentIndustryFilter) {
+                items = items.filter(m => m.industry === currentIndustryFilter);
+            }
+
+            // Filter by search text
+            if (currentMockSearch) {
+                const q = currentMockSearch.toLowerCase();
+                items = items.filter(m =>
+                    m.name.toLowerCase().includes(q) ||
+                    m.type.toLowerCase().includes(q) ||
+                    (m.industry || '').toLowerCase().includes(q) ||
+                    (getTypeInfo(m.type).label || '').toLowerCase().includes(q)
+                );
+            }
+
+            return items;
+        }
+
+        function onIndustryFilterChange() {
+            const select = document.getElementById('mocksIndustryFilter');
+            currentIndustryFilter = select.value;
+            select.classList.toggle('active-filter', !!currentIndustryFilter);
+            renderMocksTable();
+        }
+
+        function populateIndustryFilter() {
+            const select = document.getElementById('mocksIndustryFilter');
+            const usedIndustries = [...new Set(mocksTableData.map(m => m.industry).filter(Boolean))].sort();
+            const currentVal = select.value;
+            select.innerHTML = '<option value="">All Industries</option>' +
+                usedIndustries.map(ind => `<option value="${ind}" ${ind === currentVal ? 'selected' : ''}>${ind}</option>`).join('');
+        }
+
+        function renderMocksTable() {
+            const container = document.getElementById('mocksTableBody');
+            const countEl = document.getElementById('mocksCount');
+            const filtered = getFilteredMocks();
+            const hasActiveFilter = currentMockSearch || currentIndustryFilter;
+            const visible = hasActiveFilter ? filtered : filtered.slice(0, MAX_VISIBLE_ROWS);
+            const totalCount = mocksTableData.length;
+            const shownCount = visible.length;
+
+            populateIndustryFilter();
+
+            if (filtered.length === 0) {
+                const msg = hasActiveFilter
+                    ? 'No results found' + (currentMockSearch ? ' for "' + currentMockSearch + '"' : '') + (currentIndustryFilter ? ' in ' + currentIndustryFilter : '')
+                    : 'No mocks or decks yet. Click + to add one.';
+                container.innerHTML = `<div class="mocks-empty">${msg}</div>`;
+                countEl.textContent = '';
+                return;
+            }
+
+            let html = '<table style="width:100%; border-collapse:collapse;">';
+            visible.forEach(mock => {
+                const typeInfo = getTypeInfo(mock.type);
+                html += `<tr data-mock-id="${mock.id}" onclick="mockRowClick(event, '${mock.id}')">
+                    <td style="width:45%; padding:14px 16px;">
+                        <div class="mock-name-cell">
+                            <span class="mock-icon">${mock.icon}</span>
+                            <span class="mock-title">${mock.name} - ${formatMonthYear(mock.dateAdded)}</span>
+                        </div>
+                    </td>
+                    <td style="width:20%; padding:14px 16px;">
+                        <span class="mock-industry-tag">${mock.industry || '—'}</span>
+                    </td>
+                    <td style="width:20%; padding:14px 16px;">
+                        <span class="mock-date">${formatDate(mock.dateAdded)}</span>
+                    </td>
+                    <td style="width:15%; padding:14px 16px;">
+                        <div class="mock-actions">
+                            <button class="mock-action-btn btn-link" onclick="editMockLink(event, '${mock.id}')" title="Edit URL">🔗</button>
+                            <button class="mock-action-btn btn-delete" onclick="deleteMockItem(event, '${mock.id}')" title="Delete">×</button>
+                        </div>
+                    </td>
+                </tr>`;
+            });
+            html += '</table>';
+            container.innerHTML = html;
+
+            if (hasActiveFilter) {
+                countEl.textContent = `Showing ${shownCount} of ${totalCount} items`;
+            } else {
+                countEl.textContent = shownCount < totalCount
+                    ? `Showing ${shownCount} most recent of ${totalCount} items — use search or filter to find more`
+                    : `${totalCount} items`;
+            }
+        }
+
+        function mockRowClick(event, id) {
+            // Don't navigate if clicking action buttons or in edit mode
+            if (event.target.closest('.mock-actions') || editMode) return;
+            const mock = mocksTableData.find(m => m.id === id);
+            if (mock && mock.url && mock.url !== '#') {
+                window.open(mock.url, '_blank');
+            }
+        }
+
+        function addMockItem() {
+            if (!editMode) return;
+            const name = prompt('Enter name:');
+            if (!name) return;
+
+            // Pick industry
+            const industryStr = prompt('Enter industry (' + INDUSTRIES.join(', ') + '):', 'General');
+            const industry = INDUSTRIES.find(i => i.toLowerCase() === (industryStr || '').toLowerCase()) || 'General';
+
+            // Pick type
+            const typeStr = prompt('Enter type (mock, deck, template, spec, asset, guide):', 'mock');
+            const validType = MOCK_TYPES.find(t => t.value === (typeStr || '').toLowerCase());
+            const type = validType ? validType.value : 'mock';
+
+            const url = prompt('Enter URL (or leave blank):', '') || '#';
+
+            const today = new Date().toISOString().split('T')[0];
+            const id = 'mock-' + Date.now() + '-' + Math.random().toString(36).substr(2, 6);
+
+            mocksTableData.push({
+                id: id,
+                icon: '📄',
+                name: name,
+                type: type,
+                industry: industry,
+                url: url,
+                dateAdded: today
+            });
+
+            renderMocksTable();
+            saveMocksData();
+        }
+
+        function deleteMockItem(event, id) {
+            event.stopPropagation();
+            if (!editMode) return;
+            if (confirm('Delete this item?')) {
+                mocksTableData = mocksTableData.filter(m => m.id !== id);
+                renderMocksTable();
+                saveMocksData();
+            }
+        }
+
+        function editMockLink(event, id) {
+            event.stopPropagation();
+            if (!editMode) return;
+            const mock = mocksTableData.find(m => m.id === id);
+            if (!mock) return;
+            const newUrl = prompt('Enter URL:', mock.url === '#' ? '' : mock.url);
+            if (newUrl !== null) {
+                mock.url = newUrl || '#';
+                saveMocksData();
+            }
+        }
+
+        function saveMocksData() {
+            const data = collectData();
+            saveToLocalStorage(data);
+            saveToSupabase(data);
+        }
+
+        function initMocksSearch() {
+            const searchInput = document.getElementById('mocksSearch');
+            searchInput.addEventListener('input', (e) => {
+                currentMockSearch = e.target.value.trim();
+                renderMocksTable();
+            });
+        }
+
+        function collectData() {
+            const data = { version: '1.0', content: {}, links: {}, dynamicItems: dynamicItems, mocksTableData: mocksTableData, deletedStaticItems: deletedStaticItems };
+            document.querySelectorAll('[data-key]').forEach(el => {
+                data.content[el.getAttribute('data-key')] = el.innerHTML;
+            });
+            document.querySelectorAll('[data-link]').forEach(link => {
+                data.links[link.getAttribute('data-link')] = link.href;
+            });
+            return data;
+        }
+
+        function applyData(data) {
+            if (!data) return;
+            if (data.deletedStaticItems && data.deletedStaticItems.length > 0) {
+                deletedStaticItems = data.deletedStaticItems;
+                deletedStaticItems.forEach(id => {
+                    const el = document.querySelector(`[data-link="${id}"]`);
+                    if (el) {
+                        const parent = el.closest('.link-item') || el.parentElement;
+                        if (parent && parent.classList.contains('link-item')) {
+                            parent.remove();
+                        } else if (el.closest('.team-member')) {
+                            el.closest('.team-member').remove();
+                        } else {
+                            el.remove();
+                        }
+                    }
+                });
+            }
+            if (data.dynamicItems && data.dynamicItems.length > 0) {
+                dynamicItems = data.dynamicItems;
+                data.dynamicItems.forEach(item => recreateDynamicItem(item));
+            }
+            if (data.mocksTableData && data.mocksTableData.length > 0) {
+                mocksTableData = data.mocksTableData;
+            }
+            if (data.content) {
+                Object.keys(data.content).forEach(key => {
+                    document.querySelectorAll(`[data-key="${key}"]`).forEach(el => {
+                        el.innerHTML = data.content[key];
+                    });
+                });
+            }
+            if (data.links) {
+                Object.keys(data.links).forEach(key => {
+                    const link = document.querySelector(`[data-link="${key}"]`);
+                    if (link) {
+                        const url = data.links[key];
+                        if (url && !url.endsWith('#') && url !== '#') link.href = url;
+                    }
+                });
+            }
+            renderMocksTable();
+        }
+
+        function recreateDynamicItem(item) {
+            if (document.querySelector(`[data-link="${item.id}"]`) ||
+                document.querySelector(`[data-key="${item.id}-title"]`) ||
+                document.querySelector(`[data-key="${item.id}-name"]`)) return;
+
+            if (item.type === 'team-member') {
+                const grid = document.querySelector('.team-grid');
+                const addBtn = grid.querySelector('.add-row-btn');
+                if (grid && addBtn) {
+                    const member = document.createElement('a');
+                    member.href = '#';
+                    member.className = 'team-member';
+                    member.setAttribute('data-link', item.id);
+                    member.innerHTML = `
+                        <div class="avatar" style="background: ${item.color || 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'};">??</div>
+                        <div class="info">
+                            <div class="name">
+                                <span contenteditable="false" data-key="${item.id}-name">New Member</span>
+                                <span class="flag" contenteditable="false" data-key="${item.id}-flag">🌍</span>
+                            </div>
+                            <div class="role" contenteditable="false" data-key="${item.id}-role">Role Title</div>
+                        </div>
+                        <button class="link-btn" onclick="editLink(event, this)">🔗</button>
+                        <button class="delete-btn" onclick="deleteItem(event, this)">×</button>
+                    `;
+                    setupDynamicItemListeners(member);
+                    grid.insertBefore(member, addBtn);
+                }
+            } else if (item.type === 'value-prop') {
+                const section = document.querySelector('.section.gaming-bg');
+                const addBtn = section.querySelector('.add-row-btn');
+                if (section && addBtn) {
+                    const prop = document.createElement('div');
+                    prop.className = 'value-prop';
+                    prop.style.borderLeftColor = item.color || '#9B59B6';
+                    prop.innerHTML = `
+                        <h3 contenteditable="false" data-key="${item.id}-title">New Item</h3>
+                        <p contenteditable="false" data-key="${item.id}-desc">Description here</p>
+                        <button class="delete-btn" onclick="deleteItem(event, this)">×</button>
+                    `;
+                    section.insertBefore(prop, addBtn);
+                }
+            } else if (item.type === 'link-item') {
+                const categoryEl = item.categoryKey ? document.querySelector(`h3[data-key="${item.categoryKey}"]`) : null;
+                const category = categoryEl ? categoryEl.closest('.link-category') : null;
+                if (category) {
+                    const addBtn = category.querySelector('.add-row-btn');
+                    if (addBtn) {
+                        const linkItem = document.createElement('div');
+                        linkItem.className = 'link-item';
+                        linkItem.innerHTML = `<a href="#" target="_blank" data-link="${item.id}"><span class="link-icon" contenteditable="false" data-key="${item.id}-icon">📎</span> <span contenteditable="false" data-key="${item.id}-text">New Link</span></a><button class="link-btn" onclick="editLink(event, this)">🔗</button><button class="delete-btn" onclick="deleteItem(event, this)">×</button>`;
+                        const link = linkItem.querySelector('a');
+                        if (link) link.addEventListener('click', (e) => { if (editMode) e.preventDefault(); });
+                        const iconEl = linkItem.querySelector('.link-icon');
+                        if (iconEl) setupEmojiIcon(iconEl);
+                        category.insertBefore(linkItem, addBtn);
+                    }
+                }
+            } else if (item.type === 'resource-card') {
+                const grid = document.getElementById('resourceCardsGrid');
+                if (grid) {
+                    const card = document.createElement('div');
+                    card.className = 'link-category';
+                    card.setAttribute('data-card-id', item.id);
+                    card.innerHTML = `
+                        <h3 contenteditable="false" data-key="${item.id}-title">📁 New Category</h3>
+                        <div class="link-item"><a href="#" target="_blank" data-link="${item.id}-link"><span class="link-icon" contenteditable="false" data-key="${item.id}-link-icon">📎</span> <span contenteditable="false" data-key="${item.id}-link-text">New Link</span></a><button class="link-btn" onclick="editLink(event, this)">🔗</button><button class="delete-btn" onclick="deleteItem(event, this)">×</button></div>
+                        <button class="add-row-btn" onclick="addLinkItem(this)">+</button>
+                        <button class="delete-btn card-delete-btn" onclick="deleteResourceCard(event, this)">×</button>
+                    `;
+                    const link = card.querySelector('a');
+                    if (link) link.addEventListener('click', (e) => { if (editMode) e.preventDefault(); });
+                    const iconEl = card.querySelector('.link-icon');
+                    if (iconEl) setupEmojiIcon(iconEl);
+                    grid.appendChild(card);
+                }
+            }
+        }
+
+        function setupDynamicItemListeners(element) {
+            element.addEventListener('click', (e) => { if (editMode) e.preventDefault(); });
+            const flagEl = element.querySelector('.flag');
+            if (flagEl) flagEl.addEventListener('click', (e) => openFlagPicker(flagEl, e));
+            const nameSpan = element.querySelector('.name span[data-key$="-name"]');
+            if (nameSpan) {
+                nameSpan.setAttribute('data-initials-setup', 'true');
+                nameSpan.addEventListener('input', () => updateAvatarInitials(nameSpan));
+                nameSpan.addEventListener('blur', () => updateAvatarInitials(nameSpan));
+            }
+        }
+
+        function manualSave() {
+            const saveBtn = document.getElementById('saveBtn');
+            saveBtn.textContent = '⏳ Saving...';
+            saveBtn.disabled = true;
+            saveData(collectData());
+        }
+
+        function saveToLocalStorage(data) {
+            localStorage.setItem('creativeHubData', JSON.stringify(data));
+        }
+
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem('creativeHubData');
+            if (saved) {
+                try {
+                    applyData(JSON.parse(saved));
+                    return true;
+                } catch (error) {
+                    console.error('Error loading from localStorage:', error);
+                }
+            }
+            return false;
+        }
+
+        async function saveToSupabase(data) {
+            if (saveTimeout) clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(async () => {
+                try {
+                    const contentObj = typeof data.content === 'string' ? JSON.parse(data.content) : data.content;
+                    const linksObj = typeof data.links === 'string' ? JSON.parse(data.links) : data.links;
+                    const dynamicObj = data.dynamicItems || [];
+                    const mocksObj = data.mocksTableData || [];
+                    const deletedObj = data.deletedStaticItems || [];
+
+                    const { error } = await supabaseClient
+                        .from('page_data')
+                        .upsert({
+                            id: 2,
+                            content: { ...contentObj, _mocksTableData: mocksObj, _deletedStaticItems: deletedObj },
+                            links: linksObj,
+                            dynamic_items: dynamicObj,
+                            updated_at: new Date().toISOString()
+                        });
+
+                    if (error) {
+                        console.error('Error saving to Supabase:', error);
+                        showSaveStatus('error');
+                    } else {
+                        console.log('Saved to Supabase');
+                        showSaveStatus('success');
+                    }
+                } catch (err) {
+                    console.error('Supabase save failed:', err);
+                    showSaveStatus('error');
+                }
+            }, 1000);
+        }
+
+        async function loadFromSupabase() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('page_data')
+                    .select('content, links, dynamic_items')
+                    .eq('id', 2)
+                    .maybeSingle();
+
+                if (error) {
+                    console.log('Supabase error:', error.message);
+                    return false;
+                }
+
+                if (data && (data.content || data.links)) {
+                    const rawContent = typeof data.content === 'string' ? JSON.parse(data.content) : (data.content || {});
+                    const mocksFromContent = rawContent._mocksTableData || null;
+                    const deletedFromContent = rawContent._deletedStaticItems || null;
+                    const content = { ...rawContent };
+                    delete content._mocksTableData;
+                    delete content._deletedStaticItems;
+                    const links = typeof data.links === 'string' ? JSON.parse(data.links) : (data.links || {});
+                    const dynamicItemsData = typeof data.dynamic_items === 'string' ? JSON.parse(data.dynamic_items) : (data.dynamic_items || []);
+                    const applyObj = { content, links, dynamicItems: dynamicItemsData };
+                    if (mocksFromContent) applyObj.mocksTableData = mocksFromContent;
+                    if (deletedFromContent) applyObj.deletedStaticItems = deletedFromContent;
+                    applyData(applyObj);
+                    saveToLocalStorage(applyObj);
+                    return true;
+                }
+                return false;
+            } catch (err) {
+                console.error('Supabase load failed:', err);
+            }
+            return false;
+        }
+
+        function showSaveStatus(status) {
+            const saveBtn = document.getElementById('saveBtn');
+            if (status === 'success') {
+                saveBtn.textContent = '✓ Saved';
+                saveBtn.style.background = '#27AE60';
+                saveBtn.disabled = false;
+                setTimeout(() => { if (editMode) saveBtn.textContent = '💾 Save'; }, 2000);
+            } else if (status === 'error') {
+                saveBtn.textContent = '✗ Error';
+                saveBtn.style.background = '#E74C3C';
+                saveBtn.disabled = false;
+                setTimeout(() => {
+                    if (editMode) { saveBtn.textContent = '💾 Save'; saveBtn.style.background = '#27AE60'; }
+                }, 2000);
+            }
+        }
+
+        function saveData(data) {
+            saveToLocalStorage(data);
+            saveToSupabase(data);
+        }
+
+        function toggleEditMode() {
+            editMode = !editMode;
+            const button = document.getElementById('editToggle');
+            const saveBtn = document.getElementById('saveBtn');
+            const instructions = document.getElementById('instructions');
+            const editables = document.querySelectorAll('[contenteditable]');
+            const container = document.querySelector('.container');
+
+            if (editMode) {
+                button.textContent = '🔓 Edit Mode ON';
+                button.classList.add('edit-mode-active');
+                saveBtn.style.display = 'inline-block';
+                instructions.classList.add('active');
+                container.classList.add('edit-mode');
+                editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+            } else {
+                button.textContent = '🔒 Edit Mode OFF';
+                button.classList.remove('edit-mode-active');
+                saveBtn.style.display = 'none';
+                instructions.classList.remove('active');
+                container.classList.remove('edit-mode');
+                editables.forEach(el => el.setAttribute('contenteditable', 'false'));
+            }
+        }
+
+        function generateId() {
+            return 'item-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+        }
+
+        function addTeamMember(btn) {
+            const grid = btn.parentElement;
+            const id = generateId();
+            const colors = [
+                'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)',
+                'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+                'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)'
+            ];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            dynamicItems.push({ type: 'team-member', id: id, color: randomColor });
+
+            const member = document.createElement('a');
+            member.href = '#';
+            member.target = '_blank';
+            member.className = 'team-member';
+            member.setAttribute('data-link', id);
+            member.innerHTML = `
+                <div class="avatar" style="background: ${randomColor};">??</div>
+                <div class="info">
+                    <div class="name">
+                        <span contenteditable="false" data-key="${id}-name">New Member</span>
+                        <span class="flag" contenteditable="false" data-key="${id}-flag">🌍</span>
+                    </div>
+                    <div class="role" contenteditable="false" data-key="${id}-role">Role Title</div>
+                </div>
+                <button class="link-btn" onclick="editLink(event, this)">🔗</button>
+                <button class="delete-btn" onclick="deleteItem(event, this)">×</button>
+            `;
+            member.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', 'true'));
+            member.addEventListener('click', (e) => { if (editMode) e.preventDefault(); });
+            const flagEl = member.querySelector('.flag');
+            if (flagEl) flagEl.addEventListener('click', (e) => openFlagPicker(flagEl, e));
+            const nameSpan = member.querySelector('.name span[data-key$="-name"]');
+            if (nameSpan) {
+                nameSpan.setAttribute('data-initials-setup', 'true');
+                nameSpan.addEventListener('input', () => updateAvatarInitials(nameSpan));
+                nameSpan.addEventListener('blur', () => updateAvatarInitials(nameSpan));
+            }
+            grid.insertBefore(member, btn);
+            saveToLocalStorage(collectData());
+        }
+
+        function addValueProp(btn) {
+            const section = btn.parentElement;
+            const id = generateId();
+            const colors = ['#9B59B6', '#27AE60', '#3498DB', '#E67E22', '#1ABC9C', '#E74C3C'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            dynamicItems.push({ type: 'value-prop', id: id, color: randomColor });
+
+            const prop = document.createElement('div');
+            prop.className = 'value-prop';
+            prop.style.borderLeftColor = randomColor;
+            prop.innerHTML = `
+                <h3 contenteditable="true" data-key="${id}-title">New Item</h3>
+                <p contenteditable="true" data-key="${id}-desc">Description here</p>
+                <button class="delete-btn" onclick="deleteItem(event, this)">×</button>
+            `;
+            section.insertBefore(prop, btn);
+            saveToLocalStorage(collectData());
+        }
+
+        function deleteItem(event, btn) {
+            event.preventDefault();
+            event.stopPropagation();
+            if (!editMode) return;
+            const item = btn.parentElement;
+            if (confirm('Delete this item?')) {
+                const dataLink = item.getAttribute('data-link');
+                const linkEl = item.querySelector('a[data-link]');
+                const linkId = dataLink || (linkEl ? linkEl.getAttribute('data-link') : null);
+                if (linkId) {
+                    const isDynamic = dynamicItems.some(di => di.id === linkId);
+                    if (isDynamic) {
+                        dynamicItems = dynamicItems.filter(di => di.id !== linkId);
+                    } else {
+                        deletedStaticItems.push(linkId);
+                    }
+                }
+                item.remove();
+                saveToLocalStorage(collectData());
+            }
+        }
+
+        function editLink(event, btn) {
+            event.preventDefault();
+            event.stopPropagation();
+            if (!editMode) return;
+            const item = btn.parentElement;
+            const link = item.querySelector('a[data-link]') || item;
+            const currentUrl = link.href || '#';
+            const newUrl = prompt('Enter URL:', currentUrl === window.location.href + '#' ? '' : currentUrl);
+            if (newUrl !== null) {
+                link.href = newUrl || '#';
+                saveToLocalStorage(collectData());
+            }
+        }
+
+        function addLinkItem(btn) {
+            const category = btn.parentElement;
+            const id = generateId();
+            const categoryTitle = category.querySelector('h3[data-key]');
+            const categoryKey = categoryTitle ? categoryTitle.getAttribute('data-key') : null;
+            dynamicItems.push({ type: 'link-item', id: id, categoryKey: categoryKey });
+
+            const item = document.createElement('div');
+            item.className = 'link-item';
+            item.innerHTML = `<a href="#" target="_blank" data-link="${id}"><span class="link-icon" contenteditable="true" data-key="${id}-icon">📎</span> <span contenteditable="true" data-key="${id}-text">New Link</span></a><button class="link-btn" onclick="editLink(event, this)">🔗</button><button class="delete-btn" onclick="deleteItem(event, this)">×</button>`;
+
+            const link = item.querySelector('a');
+            link.addEventListener('click', (e) => { if (editMode) e.preventDefault(); });
+
+            const iconEl = item.querySelector('.link-icon');
+            if (iconEl) setupEmojiIcon(iconEl);
+
+            category.insertBefore(item, btn);
+            saveToLocalStorage(collectData());
+        }
+
+        function addResourceCard() {
+            const grid = document.getElementById('resourceCardsGrid');
+            const id = generateId();
+            dynamicItems.push({ type: 'resource-card', id: id });
+
+            const card = document.createElement('div');
+            card.className = 'link-category';
+            card.setAttribute('data-card-id', id);
+            card.innerHTML = `
+                <h3 contenteditable="true" data-key="${id}-title">📁 New Category</h3>
+                <div class="link-item"><a href="#" target="_blank" data-link="${id}-link"><span class="link-icon" contenteditable="true" data-key="${id}-link-icon">📎</span> <span contenteditable="true" data-key="${id}-link-text">New Link</span></a><button class="link-btn" onclick="editLink(event, this)">🔗</button><button class="delete-btn" onclick="deleteItem(event, this)">×</button></div>
+                <button class="add-row-btn" onclick="addLinkItem(this)">+</button>
+                <button class="delete-btn card-delete-btn" onclick="deleteResourceCard(event, this)">×</button>
+            `;
+
+            const link = card.querySelector('a');
+            if (link) link.addEventListener('click', (e) => { if (editMode) e.preventDefault(); });
+
+            const iconEl = card.querySelector('.link-icon');
+            if (iconEl) setupEmojiIcon(iconEl);
+
+            grid.appendChild(card);
+            saveToLocalStorage(collectData());
+        }
+
+        function deleteResourceCard(event, btn) {
+            event.preventDefault();
+            event.stopPropagation();
+            if (!editMode) return;
+            const card = btn.closest('.link-category');
+            if (confirm('Delete this card?')) {
+                const cardId = card.getAttribute('data-card-id');
+                if (cardId) dynamicItems = dynamicItems.filter(di => di.id !== cardId);
+                card.remove();
+                saveToLocalStorage(collectData());
+            }
+        }
+
+        document.querySelectorAll('[data-link]').forEach(link => {
+            link.addEventListener('contextmenu', (e) => {
+                if (editMode) {
+                    e.preventDefault();
+                    const newUrl = prompt('Enter URL:', link.href);
+                    if (newUrl !== null && newUrl !== '') {
+                        link.href = newUrl;
+                        saveToLocalStorage(collectData());
+                    }
+                }
+            });
+            link.addEventListener('click', (e) => { if (editMode) e.preventDefault(); });
+        });
+
+        document.addEventListener('blur', (e) => {
+            if (editMode && e.target.hasAttribute('contenteditable')) {
+                saveToLocalStorage(collectData());
+            }
+        }, true);
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            initFlagPicker();
+            initEmojiPicker();
+            initMocksSearch();
+            setupFlagClickHandlers();
+            setupEmojiIconHandlers();
+            setupAutoInitials();
+            renderMocksTable();
+
+            loadFromLocalStorage();
+            await loadFromSupabase();
+
+            setupFlagClickHandlers();
+            setupEmojiIconHandlers();
+            setupAutoInitials();
+            refreshAllAvatarInitials();
+            renderMocksTable();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'e') {
+                e.preventDefault();
+                toggleEditMode();
+            }
+        });
+    </script>
+</body>
+</html>
